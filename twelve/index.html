@@ -284,7 +284,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="hr"><div class="big">one minute.</div><p class="sub">midnight in <b id="cd">…</b></p></div>
 
     <aside class="panel" id="panel" aria-label="Setup">
-      <div class="phead"><button class="back" id="back" type="button">← back</button><span class="pstep" id="pstep">step 1 of 2</span></div>
+      <div class="phead"><button class="back" id="back" type="button">← back</button></div>
       <h2 class="ptitle" id="ptitle">1. Set the Table</h2>
       <div class="sec" id="pStart">
         <p class="pintro">set up your midnight grape counter — eat all twelve grapes in 60 seconds as the new year strikes.</p>
@@ -330,7 +330,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </aside>
 
     <aside class="panel" id="spanel" aria-label="Clock settings">
-      <div class="phead"><span class="pstep">customize</span><button class="back" id="sClose" type="button">close ✕</button></div>
+      <div class="phead" style="justify-content:flex-end"><button class="back" id="sClose" type="button">close ✕</button></div>
       <h2 class="ptitle" style="margin-bottom:20px">Settings</h2>
       <div id="sBody">
         <p class="lab">plate</p>
@@ -523,8 +523,7 @@ $('#snd').addEventListener('click',function(){soundOn=!soundOn;this.setAttribute
 var state='home',tempoMs=5000,camOn=false,stream=null,mode='camera',round=null;
 function setSet(o){app.dataset.settings=o?'open':'closed';var t=$('#setBtn');if(t)t.setAttribute('aria-pressed',o)}
 var TITLES={config:'1. Set the Table',setup:'2. Get Ready',armed:'3. Waiting for Midnight',run:'Go!',finale:'Done!'};
-var STEPS={config:'step 1 of 2',setup:'step 2 of 2',armed:'armed for midnight',run:'60s lap',finale:'all done'};
-function setState(s){state=s;app.dataset.state=s;if(s!=='config'&&s!=='setup')setSet(false);var t=$('#ptitle');if(t)t.textContent=TITLES[s]||'';var stp=$('#pstep');if(stp)stp.textContent=STEPS[s]||'';if(s!=='home'){var st=$('#stage');st.style.setProperty('--rx','0deg');st.style.setProperty('--ry','0deg')}}
+function setState(s){state=s;app.dataset.state=s;if(s!=='config'&&s!=='setup')setSet(false);var t=$('#ptitle');if(t)t.textContent=TITLES[s]||'';if(s!=='home'){var st=$('#stage');st.style.setProperty('--rx','0deg');st.style.setProperty('--ry','0deg')}}
 function say(b,s){$('#sayBig').textContent=b||'';$('#saySub').textContent=s||'';var q=$('#sayBig2');if(q)q.textContent=b||''}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove('on')},1600)}
 function live(t){$('#live').textContent=t}
