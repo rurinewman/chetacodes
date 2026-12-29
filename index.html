@@ -19,21 +19,28 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
 a{color:inherit}
 header{display:flex;justify-content:space-between;align-items:center;padding:28px clamp(20px,5vw,64px)}
-.brand{font-family:var(--serif);font-size:22px;text-decoration:none;letter-spacing:-.01em}
+.brand{font-family:var(--serif);font-size:22px;text-decoration:none;letter-spacing:-.01em;display:inline-flex;align-items:center;min-height:44px}
+.brand-slot{position:relative;display:inline-block;width:0;height:44px;margin-right:0;flex:0 0 auto;transition:width .9s cubic-bezier(.22,1,.36,1),margin-right .9s cubic-bezier(.22,1,.36,1)}
+body.is-play .brand-slot{width:32px;margin-right:10px}
 nav{display:flex;gap:28px}
 nav a{font-size:14px;text-decoration:none;color:var(--mute);padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
 main{flex:1;display:flex;flex-direction:column}
 .page{display:none;flex:1;background:var(--bg)}
-.page.on{display:flex;animation:in .6s cubic-bezier(.2,.7,.2,1) both}
+.page.on{display:flex}
+#play.on{animation:in .65s .08s cubic-bezier(.2,.7,.2,1) both}
+#home.on .copy{animation:in .65s .08s cubic-bezier(.2,.7,.2,1) both}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* home */
 #home{align-items:center;justify-content:center;padding:10px clamp(20px,5vw,64px) 60px}
 .hero{display:grid;grid-template-columns:minmax(240px,380px) minmax(280px,600px);gap:clamp(32px,6vw,90px);align-items:center}
 .icon{position:relative;width:100%;aspect-ratio:554/760;cursor:pointer}
-.icon canvas{width:100%;height:100%;display:block;mix-blend-mode:multiply;image-rendering:pixelated}
+.chibi{width:100%;height:100%;mix-blend-mode:multiply;transform-origin:50% 50%;will-change:transform}
+.chibi.flying{position:fixed;left:0;top:0;z-index:50;pointer-events:none;margin:0;transform-origin:0 0}
+.chibi canvas{width:100%;height:100%;display:block;image-rendering:auto}
+.chibi.pix canvas{image-rendering:pixelated}
 .copy{display:flex;flex-direction:column;gap:34px}
 .small{border-left:1px solid var(--line);padding-left:14px;font-size:13px;line-height:1.55;max-width:330px}
 .big{font-family:'PixelScript',var(--serif);font-synthesis:none;font-size:clamp(30px,3.9vw,50px);line-height:1.15;letter-spacing:0;font-weight:400;-webkit-font-smoothing:none}
@@ -44,7 +51,7 @@ main{flex:1;display:flex;flex-direction:column}
 /* playground */
 #play{flex-direction:column;padding:10px clamp(20px,5vw,64px) 70px;max-width:1200px;width:100%;margin:0 auto}
 .phead{display:grid;grid-template-columns:1fr minmax(0,330px);gap:30px;align-items:end;margin:20px 0 48px}
-.phead h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.5vw,76px);letter-spacing:-.03em;line-height:1}
+.phead h1{font-family:'PixelScript',var(--serif);font-synthesis:none;font-weight:400;font-size:clamp(30px,3.9vw,50px);letter-spacing:0;line-height:1.15;-webkit-font-smoothing:none}
 .phead p{border-left:1px solid var(--line);padding-left:14px;font-size:13px;line-height:1.55}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
 .card{position:relative;display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--soft);border-radius:4px;background:var(--pink);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .35s}
@@ -80,7 +87,7 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
 </head>
 <body>
 <header>
-  <a class="brand" href="#/">chetacodes</a>
+  <a class="brand" href="#/"><span class="brand-slot" id="brandSlot"></span><span>chetacodes</span></a>
   <nav>
     <a href="#/" data-p="home">home</a>
     <a href="#/play" data-p="play" id="navPlay"></a>
@@ -90,10 +97,10 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
 <main>
   <section class="page" id="home">
     <div class="hero">
-      <div class="icon" id="icon" title="hi!"><canvas id="cv" aria-label="a drawing of the maker of chetacodes, sitting cross-legged with a laptop and earphones" role="img"></canvas></div>
+      <div class="icon" id="icon" title="hi!"><div class="chibi" id="chibi"><canvas id="cv" aria-label="a drawing of the maker of chetacodes, sitting cross-legged with a laptop and earphones" role="img"></canvas></div></div>
       <div class="copy">
         <p class="small">chetacodes is where my mini projects and creative tech experiments live. small apps, games and witty little websites, built for fun and shared on instagram first.</p>
-        <h1 class="big">a creative technologist making small, strange <em>and kind</em> things for the internet</h1>
+        <h1 class="big">a creative technologist making small, cheeky <em>and kind</em> things for the internet</h1>
         <a class="go" href="#/play"><span id="goLabel"></span> <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
@@ -109,7 +116,7 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
 </main>
 
 <footer>
-  <span>&copy; 2026 chetacodes &middot; pixel script font by ColorSwitchFan25 (CC BY-SA)</span>
+  <span>&copy; 2026 chetacodes</span>
   <a href="https://instagram.com/chetacodes" target="_blank" rel="noopener">@chetacodes on instagram</a>
 </footer>
 
@@ -140,31 +147,32 @@ document.getElementById('goLabel').textContent='see '+MENU_NAME;
 document.getElementById('pTitle').textContent=MENU_NAME;
 
 // pixel-resolve icon
+var chibi=document.getElementById('chibi'),heroSlot=document.getElementById('icon'),brandSlot=document.getElementById('brandSlot');
+var reduceMotion=window.matchMedia('(prefers-reduced-motion:reduce)');
+var currentPage=null,flyAnim=null,chibiCrisp=function(){};
 (function(){
-  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),img=new Image(),timer=null;
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),img=new Image(),timer=null,loaded=false;
   var small=document.createElement('canvas'),sctx=small.getContext('2d');
   function draw(px){
+    if(!loaded)return;
     var W=cv.width,H=cv.height;
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
-    if(px<=1){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,W,H);return}
+    if(px<=1){chibi.classList.remove('pix');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,W,H);return}
+    chibi.classList.add('pix');
     var w=Math.max(2,Math.round(W/px)),h=Math.max(2,Math.round(H/px));
     small.width=w;small.height=h;sctx.imageSmoothingEnabled=true;sctx.drawImage(img,0,0,w,h);
     ctx.imageSmoothingEnabled=false;ctx.drawImage(small,0,0,w,h,0,0,W,H);
   }
-  function run(from,to,step,ms){
-    clearInterval(timer);var p=from;draw(p);
-    timer=setInterval(function(){p+=step;if((step<0&&p<=to)||(step>0&&p>=to)){p=to;clearInterval(timer)}draw(p)},ms);
-  }
   var seq=[34,26,20,15,11,8,6,4,3,2,1];
   function resolve(){clearInterval(timer);var i=0;timer=setInterval(function(){draw(seq[i]);if(++i>=seq.length)clearInterval(timer)},95)}
   function pixelate(){clearInterval(timer);draw(14)}
-  img.onload=function(){cv.width=img.naturalWidth;cv.height=img.naturalHeight;draw(34);
-    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)draw(1);else resolve()};
+  chibiCrisp=function(){clearInterval(timer);draw(1)};
+  img.onload=function(){loaded=true;cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+    if(reduceMotion.matches||currentPage==='play'){draw(1)}else{draw(34);resolve()}};
   img.src=ICON;
-  var box=document.getElementById('icon');
-  box.addEventListener('mouseenter',function(){if(!matchMedia('(prefers-reduced-motion:reduce)').matches)pixelate()});
-  box.addEventListener('mouseleave',resolve);
-  box.addEventListener('click',function(){pixelate();setTimeout(resolve,350)});
+  heroSlot.addEventListener('mouseenter',function(){if(currentPage==='home'&&!flyAnim&&!reduceMotion.matches)pixelate()});
+  heroSlot.addEventListener('mouseleave',function(){if(currentPage==='home'&&!flyAnim)resolve()});
+  heroSlot.addEventListener('click',function(){if(currentPage==='home'&&!flyAnim){pixelate();setTimeout(function(){if(currentPage==='home'&&!flyAnim)resolve()},350)}});
 })();
 
 // pixel art tiles for the cards
@@ -211,13 +219,77 @@ PROJECTS.forEach(function(p,i){
 var nx=document.createElement('div');nx.className='card next';
 nx.innerHTML='<div><b>the next one is cooking</b><span>follow along on instagram</span></div>';grid.appendChild(nx);
 
-// routing
+// routing + chibi morph transition
+function dockChibi(key){
+  if(flyAnim){flyAnim.cancel();flyAnim=null}
+  chibi.classList.remove('flying');
+  chibi.style.width='';chibi.style.height='';chibi.style.transform='';
+  (key==='play'?brandSlot:heroSlot).appendChild(chibi);
+}
+function getTargetRect(key){
+  if(key==='play'){
+    var r=brandSlot.getBoundingClientRect();
+    return {left:r.left,top:r.top,width:32,height:44};
+  }
+  return heroSlot.getBoundingClientRect();
+}
 function route(){
   var r=(location.hash||'#/').replace('#','');var key=r.indexOf('/play')===0?'play':'home';
+  var prev=currentPage;
+  if(prev===key)return;
+  currentPage=key;
+
+  var first=null;
+  if(prev!==null&&!reduceMotion.matches){
+    first=chibi.getBoundingClientRect();
+    if(first.width<1||first.height<1)first=null;
+    if(first&&prev==='play'&&first.bottom<=0){
+      var br=brandSlot.getBoundingClientRect();
+      first={left:br.left,top:28,width:32,height:44};
+    }
+  }
+  if(first)chibiCrisp();
+
+  document.body.classList.toggle('is-play',key==='play');
   document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('on',s.id===key)});
   document.querySelectorAll('nav a').forEach(function(a){a.toggleAttribute('aria-current',a.dataset.p===key);if(a.dataset.p===key)a.setAttribute('aria-current','page')});
   document.title=key==='play'?MENU_NAME+' · chetacodes':'chetacodes';
   window.scrollTo(0,0);
+
+  if(!first){
+    dockChibi(key);
+    if(prev===null&&key==='home'&&!reduceMotion.matches&&chibi.animate){
+      chibi.animate([{transform:'scale(.84)',opacity:.2},{transform:'scale(1)',opacity:1}],
+        {duration:680,easing:'cubic-bezier(.18,1.06,.3,1)'});
+    }
+    return;
+  }
+
+  var last=getTargetRect(key);
+  if(flyAnim){flyAnim.cancel();flyAnim=null}
+
+  var baseW=Math.max(first.width,last.width),baseH=Math.max(first.height,last.height);
+  document.body.appendChild(chibi);
+  chibi.classList.add('flying');
+  chibi.style.width=baseW+'px';
+  chibi.style.height=baseH+'px';
+  chibi.style.transform='';
+
+  var fromT='translate3d('+first.left+'px,'+first.top+'px,0) scale('+(first.width/baseW)+','+(first.height/baseH)+')';
+  var toT='translate3d('+last.left+'px,'+last.top+'px,0) scale('+(last.width/baseW)+','+(last.height/baseH)+')';
+  var goingHome=key==='home';
+
+  if(chibi.animate){
+    flyAnim=chibi.animate(
+      goingHome?[{transform:fromT,opacity:.85},{transform:toT,opacity:1}]:[{transform:fromT},{transform:toT}],
+      goingHome
+        ?{duration:820,easing:'cubic-bezier(.18,1.06,.3,1)',fill:'forwards'}
+        :{duration:980,easing:'cubic-bezier(.25,.9,.25,1)',fill:'forwards'}
+    );
+    flyAnim.onfinish=function(){if(currentPage===key)dockChibi(key)};
+  }else{
+    dockChibi(key);
+  }
 }
 window.addEventListener('hashchange',route);route();
 </script>
