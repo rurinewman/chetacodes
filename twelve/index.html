@@ -49,7 +49,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav nav{display:flex;align-items:center;gap:26px}
 .nav button{background:none;border:0;padding:6px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink)}
 .nav button:hover{color:var(--grape)}
-#setBtn,#howBtn,#snd{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:4px 2px;line-height:1;transition:color .15s,transform .25s}
+#lbBtn,#setBtn,#howBtn,#snd{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:4px 2px;line-height:1;transition:color .15s,transform .25s}
+#lbBtn:hover .lb-ic{transform:translateY(-1px)}
+#lbBtn .lb-ic{width:28px;height:28px;display:block;overflow:visible;transition:transform .15s}
+#lbBtn .lb-ic path,#lbBtn .lb-ic line{vector-effect:non-scaling-stroke}
 #setBtn:hover .set-ic{transform:rotate(45deg)}
 #setBtn[aria-pressed=true] .set-ic{transform:rotate(60deg)}
 #setBtn .set-ic{width:28px;height:28px;display:block;overflow:visible;transition:transform .35s cubic-bezier(.4,0,.2,1)}
@@ -199,9 +202,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 [data-settings=open] #panel{transform:translate(130%,-50%);opacity:0;pointer-events:none}
 [data-state=armed] #setBtn,[data-state=run] #setBtn,[data-state=finale] #setBtn,[data-state=result] #setBtn{visibility:hidden}
 #setBtn[aria-pressed=true]{color:var(--grape)}
-/* how */
-.how{position:fixed;z-index:25;top:78px;right:clamp(16px,3vw,40px);width:min(330px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(20,20,40,.14);padding:18px 20px;font:400 13px/1.55 var(--sans)}
+/* how + leaderboard */
+.how,.lb-pop{position:fixed;z-index:25;top:78px;right:clamp(16px,3vw,40px);width:min(350px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(20,20,40,.14);padding:18px 20px;font:400 13px/1.55 var(--sans)}
 .how ol{margin:10px 0 0;padding-left:18px}.how li{margin:0 0 8px}.how b{font-weight:500}
+.lb-pop{max-height:calc(100svh - 104px);overflow:auto;padding:20px 22px 22px}
+.lb-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+.lb-title{margin:0;font:400 28px/1.1 var(--display);color:var(--ink)}
+.lb-sub{font:500 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.lb-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.lb-row{display:grid;grid-template-columns:26px 22px 1fr auto;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;background:#f7f6f2;border:1px solid transparent;font:400 13px/1.25 var(--sans)}
+.lb-row.me{background:rgba(106,63,166,.07);border-color:rgba(106,63,166,.22)}
+.lb-rk{font:500 12px var(--sans);color:var(--mute);font-variant-numeric:tabular-nums;text-align:center}
+.lb-rk.r1{color:#a87b1d}.lb-rk.r2{color:#6e7580}.lb-rk.r3{color:#9a5b32}
+.lb-gp{width:18px;height:24px;object-fit:contain;display:block;transform:rotate(18deg)}
+.lb-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:500}
+.lb-nm small{font-weight:400;color:var(--mute);font-size:10px;margin-left:5px;text-transform:uppercase;letter-spacing:.06em}
+.lb-sc{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-sc b{font-weight:500;color:var(--ink);font-size:13px}
+.lb-sc span{display:block;font-size:11px;color:var(--mute)}
+.lb-empty{margin:10px 0 4px;text-align:center;color:var(--mute);font:400 13px/1.5 var(--sans)}
+.lb-note{margin:10px 0 0;text-align:center;color:var(--mute);font:400 12px/1.5 var(--sans)}
+.lb-inline{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px 22px;box-shadow:0 24px 60px rgba(20,20,40,.08)}
 /* result */
 .result{display:none;position:relative;z-index:5;max-width:580px;margin:0 auto;padding:10px 20px 60px}
 [data-state=result] .result{display:block}
@@ -272,8 +293,8 @@ button{font:inherit;color:inherit;cursor:pointer}
  .brand{gap:6px;min-width:0}
  .brand-ic{width:34px;height:34px;flex:0 0 auto}
  .nav nav{gap:12px;flex-shrink:0}
- #setBtn,#howBtn,#snd{gap:5px;padding:4px 0}
- #setBtn .set-ic,#howBtn .how-ic{width:22px;height:22px}
+ #lbBtn,#setBtn,#howBtn,#snd{gap:5px;padding:4px 0}
+ #lbBtn .lb-ic,#setBtn .set-ic,#howBtn .how-ic{width:22px;height:22px}
  #snd .snd-ic{width:34px;height:22px}
  .nav-lab{font-size:8px;letter-spacing:.07em}
  [data-cam=on] .clock{left:calc(100% - 71px);top:71px;width:118px;height:118px}
@@ -282,7 +303,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main class="app" id="app" data-state="home" data-cam="off" data-settings="closed">
   <header class="nav">
     <a class="brand" href="../" id="brand" aria-label="chetacodes home"><img class="brand-ic" src="assets/chetacodes-icon.webp" width="44" height="44" decoding="async" alt=""><span>chetacodes</span></a>
-    <nav><button id="setBtn" type="button" aria-label="Settings" title="Settings"><svg class="set-ic" viewBox="0 0 100 100" aria-hidden="true"><path d="M43.7 13.5L44.6 4.3L55.4 4.3L56.3 13.5A37 37 0 0 1 71.3 19.8L78.4 13.9L86.1 21.6L80.2 28.7A37 37 0 0 1 86.5 43.7L95.7 44.6L95.7 55.4L86.5 56.3A37 37 0 0 1 80.2 71.3L86.1 78.4L78.4 86.1L71.3 80.2A37 37 0 0 1 56.3 86.5L55.4 95.7L44.6 95.7L43.7 86.5A37 37 0 0 1 28.7 80.2L21.6 86.1L13.9 78.4L19.8 71.3A37 37 0 0 1 13.5 56.3L4.3 55.4L4.3 44.6L13.5 43.7A37 37 0 0 1 19.8 28.7L13.9 21.6L21.6 13.9L28.7 19.8A37 37 0 0 1 43.7 13.5Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.4 27.3A25 25 0 1 1 27.3 39.4" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="32.3" cy="32.3" r="3.4" fill="currentColor" stroke="none"/><circle cx="50" cy="50" r="11.5" fill="none" stroke="currentColor" stroke-width="1.55"/></svg><span class="nav-lab">settings</span></button><button id="howBtn" type="button" aria-label="How it works" title="How it works"><svg class="how-ic" viewBox="0 0 100 88" aria-hidden="true"><path d="M50 2.2C80 2.2 98 17.6 98 39.6C98 60.5 78 73.7 54 73.7C46 80.3 32 85.8 20 85.8C18 85.8 19 83.6 22 81.4C27 78.1 32 74.8 33 72.6C13 67.1 2 55 2 39.6C2 17.6 20 2.2 50 2.2Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 26.4C40 15.4 54 14.3 58 20.9C62 27.5 50 38.5 49 51.7" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="61" r="3.4" fill="currentColor"/></svg><span class="nav-lab">how it works</span></button><button id="snd" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg class="snd-ic" viewBox="0 0 100 40" aria-hidden="true"><g class="snd-wave" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path class="w1" d="M0 20C8.5 20 12 1 21 1C32 1 40 39 52 39C64 39 69 12 80 12C89 12 93 20 100 20"/><path class="w2" d="M0 20C6 20 9 26 14 26C23 26 28 12 37 12C49 12 58 39 71 39C84 39 89 20 100 20"/><path class="w3" d="M23 34C26 38 29 39 32 39C47 39 54 1 64 1C74 1 79 24.5 88 24.5C92 24.5 94 20 100 20"/></g><line class="snd-flat" x1="0" y1="20" x2="100" y2="20" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span class="nav-lab">sound</span></button></nav>
+    <nav><button id="lbBtn" type="button" aria-label="Leaderboard" title="Leaderboard"><svg class="lb-ic" viewBox="0 0 100 96" aria-hidden="true"><path d="M24 10H76V36C76 52 64 64 50 64C36 64 24 52 24 36Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="M24 20H10C10 38 18 46 26 46" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><path d="M76 20H90C90 38 82 46 74 46" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><line x1="50" y1="64" x2="50" y2="82" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><line x1="30" y1="84" x2="70" y2="84" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span class="nav-lab">board</span></button><button id="setBtn" type="button" aria-label="Settings" title="Settings"><svg class="set-ic" viewBox="0 0 100 100" aria-hidden="true"><path d="M43.7 13.5L44.6 4.3L55.4 4.3L56.3 13.5A37 37 0 0 1 71.3 19.8L78.4 13.9L86.1 21.6L80.2 28.7A37 37 0 0 1 86.5 43.7L95.7 44.6L95.7 55.4L86.5 56.3A37 37 0 0 1 80.2 71.3L86.1 78.4L78.4 86.1L71.3 80.2A37 37 0 0 1 56.3 86.5L55.4 95.7L44.6 95.7L43.7 86.5A37 37 0 0 1 28.7 80.2L21.6 86.1L13.9 78.4L19.8 71.3A37 37 0 0 1 13.5 56.3L4.3 55.4L4.3 44.6L13.5 43.7A37 37 0 0 1 19.8 28.7L13.9 21.6L21.6 13.9L28.7 19.8A37 37 0 0 1 43.7 13.5Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.4 27.3A25 25 0 1 1 27.3 39.4" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="32.3" cy="32.3" r="3.4" fill="currentColor" stroke="none"/><circle cx="50" cy="50" r="11.5" fill="none" stroke="currentColor" stroke-width="1.55"/></svg><span class="nav-lab">settings</span></button><button id="howBtn" type="button" aria-label="How it works" title="How it works"><svg class="how-ic" viewBox="0 0 100 88" aria-hidden="true"><path d="M50 2.2C80 2.2 98 17.6 98 39.6C98 60.5 78 73.7 54 73.7C46 80.3 32 85.8 20 85.8C18 85.8 19 83.6 22 81.4C27 78.1 32 74.8 33 72.6C13 67.1 2 55 2 39.6C2 17.6 20 2.2 50 2.2Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 26.4C40 15.4 54 14.3 58 20.9C62 27.5 50 38.5 49 51.7" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="61" r="3.4" fill="currentColor"/></svg><span class="nav-lab">how it works</span></button><button id="snd" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg class="snd-ic" viewBox="0 0 100 40" aria-hidden="true"><g class="snd-wave" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path class="w1" d="M0 20C8.5 20 12 1 21 1C32 1 40 39 52 39C64 39 69 12 80 12C89 12 93 20 100 20"/><path class="w2" d="M0 20C6 20 9 26 14 26C23 26 28 12 37 12C49 12 58 39 71 39C84 39 89 20 100 20"/><path class="w3" d="M23 34C26 38 29 39 32 39C47 39 54 1 64 1C74 1 79 24.5 88 24.5C92 24.5 94 20 100 20"/></g><line class="snd-flat" x1="0" y1="20" x2="100" y2="20" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span class="nav-lab">sound</span></button></nav>
   </header>
   <section class="board" id="board">
     <div class="hl"><p class="eyebrow">happy new year,</p><h1>twelve grapes,</h1><p class="sub">spain's new year's eve tradition</p></div>
@@ -417,6 +438,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   <div class="how" id="how" hidden><b>how it works</b><ol><li>click the clock, pick a plate, a colour and your grapes.</li><li>start the camera. it tracks your hand pinching a grape to your mouth and opening for a bite, while ignoring smiles.</li><li>eat twelve before the hand makes one lap. each grape you finish by its 5-second slot counts as on time.</li></ol></div>
 
+  <div class="lb-pop" id="lbPop" hidden aria-label="Leaderboard">
+    <div class="lb-head"><h2 class="lb-title">Leaderboard</h2><span class="lb-sub">most on time</span></div>
+    <ol class="lb-list" id="lbPopList"></ol>
+    <p class="lb-note" id="lbPopNote">save a clock to get on the board.</p>
+  </div>
+
   <section class="result" id="resultUI">
     <div class="res-grid">
       <div class="rec-wrap" id="recWrap" hidden>
@@ -439,6 +466,11 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="acts"><button class="btn p" id="copy" type="button">copy my result</button><button class="btn s" id="again" type="button">go again</button></div>
         <p class="copied" id="copied" aria-live="polite"></p>
       </article>
+    </div>
+    <div class="lb-inline" id="lbInline">
+      <div class="lb-head"><h2 class="lb-title">Leaderboard</h2><span class="lb-sub">most on time · fastest 12/12</span></div>
+      <ol class="lb-list" id="lbResList"></ol>
+      <p class="lb-note" id="lbResNote"></p>
     </div>
   </section>
   <div class="sr" id="live" role="status" aria-live="polite"></div>
@@ -1457,10 +1489,64 @@ function finish(all){
  if(all){bell();setTimeout(bell,350);say('Happy '+round.year,'twelve in '+round.eaten[11].t.toFixed(1)+' seconds');burst(3)}
  else{thud();say('time','the minute is up')}
  setTimeout(showResult,all?2600:1800)}
+function renderLbInto(listEl,rows){
+ if(!listEl)return;
+ listEl.innerHTML='';
+ if(!rows||!rows.length){
+  var li=document.createElement('li');li.className='lb-empty';li.textContent='no scores yet — be the first to eat all twelve!';
+  listEl.appendChild(li);return;
+ }
+ var myKey=session?session.displayName.toLowerCase():'';
+ rows.forEach(function(r){
+  var li=document.createElement('li');
+  li.className='lb-row'+((myKey&&r.display_name&&r.display_name.toLowerCase()===myKey)?' me':'');
+  var rk=document.createElement('span');rk.className='lb-rk'+(r.rank<=3?' r'+r.rank:'');rk.textContent=r.rank;
+  var gp=document.createElement('img');gp.className='lb-gp';
+  var gsrc=(r.grape==='red'?IMG.red.src:r.grape==='purple'?IMG.purple.src:IMG.green.src);
+  gp.src=gsrc;gp.alt=r.grape||'green';
+  var nm=document.createElement('span');nm.className='lb-nm';nm.textContent=r.display_name;
+  if(r.mode==='tap'){var sm=document.createElement('small');sm.textContent='tap';nm.appendChild(sm)}
+  var sc=document.createElement('span');sc.className='lb-sc';
+  var b=document.createElement('b');b.textContent=r.on_time+'/12';
+  var sub=document.createElement('span');
+  sub.textContent=(r.finish_seconds!=null)?Number(r.finish_seconds).toFixed(1)+'s':(r.grapes_eaten<12?r.grapes_eaten+' eaten':'60s');
+  sc.appendChild(b);sc.appendChild(sub);
+  li.appendChild(rk);li.appendChild(gp);li.appendChild(nm);li.appendChild(sc);
+  listEl.appendChild(li);
+ });
+}
+function loadLeaderboard(){
+ var pl=$('#lbPopList'),rl=$('#lbResList');
+ return sbRpc('twelve_get_leaderboard',{p_limit:25}).then(function(rows){
+  renderLbInto(pl,rows);renderLbInto(rl,rows);
+ }).catch(function(){
+  if(pl&&!pl.children.length)pl.innerHTML='<li class="lb-empty">could not load leaderboard right now.</li>';
+  if(rl&&!rl.children.length)rl.innerHTML='<li class="lb-empty">could not load leaderboard right now.</li>';
+ });
+}
+function submitScoreForRound(sw,eatenCount,finishSec,yr){
+ var note=$('#lbResNote');
+ if(!session){
+  if(note)note.textContent='save a clock with your name + 4-grape combo to post your best score.';
+  return loadLeaderboard();
+ }
+ if(note)note.textContent='saving score…';
+ return sbRpc('twelve_submit_score',{
+  p_name:session.name,p_combo:session.combo,p_on_time:sw,p_grapes_eaten:eatenCount,p_finish_seconds:finishSec,p_mode:mode==='tap'?'tap':'camera',p_year:yr
+ }).then(function(res){
+  if(note)note.textContent=(res&&res.ok)?(res.new_best?'new personal best saved to the leaderboard!':'your best score is on the leaderboard.'):'could not save score.';
+  return loadLeaderboard();
+ }).catch(function(){
+  if(note)note.textContent='could not save score (offline).';
+  return loadLeaderboard();
+ });
+}
+
 function showResult(){
  if(!round)return;var e=round.eaten,sw=0,i,rs=[];
  for(i=0;i<12;i++){var k=i<e.length?(e[i].sweet?'sweet':'tart'):'miss';if(k==='sweet')sw++;rs.push(k)}
  var fin=e.length===12;
+ var finSec=fin?e[11].t:null;
  $('#rEyebrow').textContent='twelve grapes · '+round.year;
  $('#rScore').textContent=sw;
  $('#rTime').textContent=fin?'twelve grapes in '+e[11].t.toFixed(1)+' seconds':e.length+' of 12 grapes in 60 seconds';
@@ -1470,7 +1556,8 @@ function showResult(){
   var li=document.createElement('li');li.className=k;li.innerHTML='<b>'+(j+1)+'</b>'+(j<e.length?e[j].t.toFixed(1)+'s':'missed');ml.appendChild(li)});
  setState('result');
  if(recState.url){$('#recWrap').hidden=false;$('#resultUI').classList.add('has-rec');$('#recVid').play().catch(function(){})}
- window.scrollTo(0,0);round.res={rs:rs,sw:sw,fin:fin}}
+ window.scrollTo(0,0);round.res={rs:rs,sw:sw,fin:fin};
+ submitScoreForRound(sw,e.length,finSec,round.year)}
 $('#copy').addEventListener('click',function(){
  var r=round&&round.res;if(!r)return;
  var g=r.rs.map(function(k){return k==='sweet'?'🍇':k==='tart'?'🟢':'⬛'}).join('');
@@ -1515,9 +1602,20 @@ $('#disarm').addEventListener('click',disarm);
  $('#back').addEventListener('click',function(){setSet(false);if(state==='setup'){if(camOn)stopCam();mode='camera';setState('config')}else if(state==='config'||state==='lock')setState('home')});
  if(location.protocol==='file:')$('#brand').setAttribute('href','../index.html');
  $('#brand').addEventListener('click',function(e){if(state==='config'||state==='lock'){e.preventDefault();setState('home')}else if(state!=='home'&&state!=='result'){e.preventDefault()}});
- var how=$('#how'),howBtn=$('#howBtn');howBtn.addEventListener('click',function(){how.hidden=!how.hidden});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'){how.hidden=true;setSet(false)}});
- document.addEventListener('pointerdown',function(e){if(!how.hidden&&!how.contains(e.target)&&!howBtn.contains(e.target))how.hidden=true});
+ var how=$('#how'),howBtn=$('#howBtn'),lbPop=$('#lbPop'),lbBtn=$('#lbBtn');
+ howBtn.addEventListener('click',function(){lbPop.hidden=true;how.hidden=!how.hidden});
+ lbBtn.addEventListener('click',function(){
+  how.hidden=true;lbPop.hidden=!lbPop.hidden;
+  if(!lbPop.hidden){
+   var n=$('#lbPopNote');if(n)n.textContent=session?'signed in as '+session.displayName+' · your best score updates automatically.':'save a clock to get on the board.';
+   loadLeaderboard();
+  }
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){how.hidden=true;lbPop.hidden=true;setSet(false)}});
+ document.addEventListener('pointerdown',function(e){
+  if(!how.hidden&&!how.contains(e.target)&&!howBtn.contains(e.target))how.hidden=true;
+  if(!lbPop.hidden&&!lbPop.contains(e.target)&&!lbBtn.contains(e.target))lbPop.hidden=true;
+ });
 })();
 /* ---------- sky ---------- */
 var cv=$('#sky'),cx=cv.getContext('2d'),W=0,H=0,fw=[],skyRaf=0;
