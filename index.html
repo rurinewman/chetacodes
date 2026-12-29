@@ -37,24 +37,24 @@ main{flex:1;display:flex;flex-direction:column}
 
 /* home */
 #home{align-items:center;justify-content:center;padding:12px clamp(20px,5vw,64px) 48px}
-.hero{display:grid;grid-template-columns:minmax(220px,330px) minmax(280px,500px);gap:clamp(28px,4.2vw,56px);align-items:center;max-width:890px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(250px,375px) minmax(300px,560px);gap:clamp(32px,4.5vw,64px);align-items:center;max-width:1000px;margin:0 auto}
 .icon{position:relative;width:100%;aspect-ratio:554/760;cursor:pointer}
 .chibi{width:100%;height:100%;transform-origin:50% 50%}
 .chibi.flying{position:fixed;left:0;top:0;z-index:50;pointer-events:none;margin:0;transform-origin:0 0;will-change:transform}
 .chibi canvas{width:100%;height:100%;display:block;image-rendering:auto}
 .chibi.pix canvas{image-rendering:pixelated}
-.copy{display:flex;flex-direction:column;gap:28px}
-.small{border-left:1px solid var(--line);padding-left:14px;font-size:13px;line-height:1.55;max-width:330px}
-.big{font-family:'PixelScript',var(--serif);font-synthesis:none;font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:0;font-weight:400;-webkit-font-smoothing:none}
+.copy{display:flex;flex-direction:column;gap:32px}
+.small{border-left:1px solid var(--line);padding-left:16px;font-size:14.5px;line-height:1.6;max-width:380px}
+.big{font-family:'PixelScript',var(--serif);font-synthesis:none;font-size:clamp(32px,3.85vw,50px);line-height:1.15;letter-spacing:0;font-weight:400;-webkit-font-smoothing:none}
 .big em{font-style:normal;color:var(--rose)}
-.go{font-size:14px;display:inline-flex;gap:8px;align-items:center;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;align-self:flex-start;transition:gap .2s}
+.go{font-size:15.5px;display:inline-flex;gap:8px;align-items:center;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;align-self:flex-start;transition:gap .2s}
 .go:hover{gap:14px}
 
 /* playground */
-#play{flex-direction:column;padding:10px clamp(20px,5vw,64px) 70px;max-width:1080px;width:100%;margin:0 auto}
-.phead{display:grid;grid-template-columns:1fr minmax(0,330px);gap:30px;align-items:end;margin:20px 0 48px}
-.phead h1{font-family:'PixelScript',var(--serif);font-synthesis:none;font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:0;line-height:1.15;-webkit-font-smoothing:none}
-.phead p{border-left:1px solid var(--line);padding-left:14px;font-size:13px;line-height:1.55}
+#play{flex-direction:column;padding:10px clamp(20px,5vw,64px) 70px;max-width:1140px;width:100%;margin:0 auto}
+.phead{display:grid;grid-template-columns:1fr minmax(0,360px);gap:30px;align-items:end;margin:20px 0 48px}
+.phead h1{font-family:'PixelScript',var(--serif);font-synthesis:none;font-weight:400;font-size:clamp(32px,3.85vw,50px);letter-spacing:0;line-height:1.15;-webkit-font-smoothing:none}
+.phead p{border-left:1px solid var(--line);padding-left:16px;font-size:14px;line-height:1.58}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
 .card{position:relative;display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--soft);border-radius:4px;background:var(--pink);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .35s}
 a.card:hover{background:#f0d9d6;transform:translateY(-5px);border-color:var(--ink);box-shadow:0 14px 30px -18px rgba(92,64,51,.55)}
@@ -90,7 +90,7 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
  .copy{display:contents}
  .small{grid-column:2;grid-row:1;font-size:12px;line-height:1.5;padding-left:12px;max-width:none}
  .big{grid-column:1 / -1;grid-row:2;font-size:clamp(25px,7.2vw,36px);line-height:1.18}
- .go{grid-column:1 / -1;grid-row:3;justify-self:start;margin-top:2px}
+ .go{grid-column:1 / -1;grid-row:3;justify-self:start;margin-top:2px;font-size:14px}
  #play{padding:8px 20px 48px}
  .phead{grid-template-columns:1fr;gap:16px;margin:10px 0 28px}
  .phead h1{font-size:clamp(28px,7.8vw,40px)}
@@ -114,7 +114,7 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
       <div class="icon" id="icon" title="hi!"><div class="chibi" id="chibi"><canvas id="cv" aria-label="a drawing of the maker of chetacodes, sitting cross-legged with a laptop and earphones" role="img"></canvas></div></div>
       <div class="copy">
         <p class="small">chetacodes is where my mini projects and creative tech experiments live. small apps, games and witty little websites, built for fun and shared on instagram first.</p>
-        <h1 class="big">a creative technologist making small, cheeky <em>and kind</em> things for the internet</h1>
+        <h1 class="big">a creative technologist making <em>small, cheeky and kind</em> things for the internet</h1>
         <a class="go" href="#/play"><span id="goLabel"></span> <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
