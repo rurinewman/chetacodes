@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Twelve: the midnight grape game</title>
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#F4F4F1">
 <meta name="description" content="twelve grapes, sixty seconds, and your camera keeps the time. by chetacodes.">
 <link rel="icon" type="image/png" href="assets/chetacodes-icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'KG Makes You Stronger';src:url('fonts/KGMakesYouStronger.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-:root{--bg:#F4F4F1;--ink:#17171a;--mute:#74746f;--line:rgba(20,20,24,.12);--card:#fff;--grape:#6A3FA6;--leaf:#6f8f2f;--ruby:#c4505a;--brass:#B08A3E;--display:'KG Makes You Stronger',cursive;--sans:'DM Sans',system-ui,sans-serif;color-scheme:light}
+:root{--bg:#F4F4F1;--ink:#17171a;--mute:#74746f;--line:rgba(20,20,24,.12);--card:#fff;--grape:#6A3FA6;--leaf:#6f8f2f;--ruby:#c4505a;--brass:#B08A3E;--display:'KG Makes You Stronger',cursive;--sans:'DM Sans',system-ui,sans-serif;color-scheme:light only}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-tap-highlight-color:transparent;touch-action:manipulation;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(20,20,24,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,24,.045) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 45%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 45%,#000 40%,transparent 100%);pointer-events:none}
@@ -200,19 +202,31 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ringflash{opacity:0}#ringflash.on{animation:rf .6s ease-out}@keyframes rf{from{opacity:.9}to{opacity:0}}
 /* narrow screens: simple stack */
 @media (max-width:899px){
- .board{height:auto;min-height:calc(100svh - 72px);display:flex;flex-direction:column;align-items:center;padding:0 20px 40px;perspective:none}
+ .board{height:auto;min-height:calc(100svh - 72px);display:flex;flex-direction:column;align-items:center;padding:8px 20px 36px;perspective:none}
+ [data-state=home] .board{justify-content:center;padding-bottom:28px}
  .hl,.hr,.panel{position:static;transform:none;translate:none;width:auto}
  .stage{position:relative;left:auto;top:auto;transform:none;translate:none}
- .hl{order:1;text-align:center;margin-top:8px}.hr{order:3;text-align:center;margin-top:6px}
+ .hl{order:1;text-align:center;margin-top:4px}.hr{order:3;text-align:center;margin-top:6px}
  .eyebrow,.sub{position:static;transform:none;white-space:normal}
  .hl h1,.hr .big{white-space:normal;font-size:clamp(38px,11vw,60px)}
- .stage{order:2;width:min(78vw,340px);margin:22px 0 8px;--rx:0deg;--ry:0deg;transition:none}
+ .stage{order:2;width:min(74vw,320px);margin:18px 0 8px;--rx:0deg;--ry:0deg;transition:none}
  [data-cam=on] .stage{width:min(88vw,360px)}
  .panel{order:5;width:100%;max-width:460px;margin-top:16px;display:none;transform:none;max-height:none;overflow:visible}
  [data-state=config] #panel,[data-state=setup] #panel,[data-state=armed] #panel,[data-state=run] #panel,[data-state=finale] #panel{display:block;transform:none}
  [data-state]:not([data-state=home]) .hl,[data-state]:not([data-state=home]) .hr{display:none}
  [data-settings=open] #panel{display:none!important}
  [data-settings=open][data-state=config] #spanel,[data-settings=open][data-state=setup] #spanel{display:block;transform:none}
+}
+@media (max-width:600px){
+ .nav{height:64px;padding:0 14px;font-size:11px;letter-spacing:.05em;gap:10px}
+ .board{min-height:calc(100svh - 64px)}
+ .brand{gap:6px;min-width:0}
+ .brand-ic{width:34px;height:34px;flex:0 0 auto}
+ .nav nav{gap:12px;flex-shrink:0}
+ #setBtn,#howBtn,#snd{gap:5px;padding:4px 0}
+ #setBtn .set-ic,#howBtn .how-ic{width:22px;height:22px}
+ #snd .snd-ic{width:34px;height:22px}
+ .nav-lab{font-size:8px;letter-spacing:.07em}
 }
 </style>
 <main class="app" id="app" data-state="home" data-cam="off" data-settings="closed">
