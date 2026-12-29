@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="chetacodes">
 <meta property="og:url" content="https://chetacodes.com/twelve/">
-<meta property="og:title" content="Twelve: the midnight grape game">
+<meta property="og:title" content="twelve: the midnight grape game">
 <meta property="og:description" content="twelve grapes, sixty seconds, and your camera keeps the time. by chetacodes.">
 <meta property="og:image" content="https://chetacodes.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -105,8 +105,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* panel */
 .panel{position:absolute;z-index:10;right:max(20px,3vw);top:50%;width:372px;max-height:calc(100% - 20px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px rgba(20,20,40,.12);padding:20px 22px 22px;transform:translate(130%,-50%);opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.65,0,.2,1) .1s,opacity .5s}
 [data-state=config] #panel,[data-state=setup] #panel,[data-state=armed] #panel,[data-state=run] #panel,[data-state=finale] #panel{transform:translate(0,-50%);opacity:1;pointer-events:auto}
-.phead{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+.phead{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.pstep{font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ptitle{margin:0 0 10px;font:400 32px/1.1 var(--display);color:var(--ink);letter-spacing:0}
+.pintro{margin:0 0 14px;font:400 13px/1.5 var(--sans);color:var(--mute)}
 .plab{font:500 13px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.tips{margin:12px 0 4px;padding-left:18px;font:400 13px/1.5 var(--sans);color:var(--mute)}
+.tips li{margin:0 0 6px}
+.tips li::marker{color:var(--grape)}
+.tips b{font-weight:500;color:var(--ink)}
 .back{background:none;border:0;padding:4px 0;font:400 13px var(--sans);letter-spacing:.03em;color:var(--mute)}.back:hover{color:var(--ink)}
 .sec{display:none}
 [data-state=config] #pStart,[data-state=setup] #pSetup,[data-state=armed] #pArmed,[data-state=run] #pRun,[data-state=finale] #pRun{display:block}
@@ -260,24 +267,32 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="hr"><div class="big">one minute.</div><p class="sub">midnight in <b id="cd">…</b></p></div>
 
-    <aside class="panel" id="panel" aria-label="Settings">
-      <div class="phead"><button class="back" id="back" type="button">← back</button><span class="plab" id="ptitle">set the table</span></div>
+    <aside class="panel" id="panel" aria-label="Setup">
+      <div class="phead"><button class="back" id="back" type="button">← back</button><span class="pstep" id="pstep">step 1 of 2</span></div>
+      <h2 class="ptitle" id="ptitle">1. Set the Table</h2>
       <div class="sec" id="pStart">
+        <p class="pintro">set up your midnight grape counter — eat all twelve grapes in 60 seconds as the new year strikes.</p>
         <div class="stack"><button class="btn p" id="camStart" type="button">start camera</button><button class="btn s" id="tapMode" type="button">no camera? tap mode</button></div>
         <p class="msg" id="homeMsg" role="status" aria-live="polite"></p>
         <p class="mid">your midnight is in <b id="cd3">…</b></p>
         <p class="priv">your video never leaves this page. it isn't recorded, saved or sent anywhere.</p>
       </div>
       <div class="sec" id="pSetup">
+        <p class="pintro" id="tapIntro" hidden>ready to count manually — tap the clock, the + button, or spacebar for each grape at midnight.</p>
         <div id="camTools">
+          <p class="pintro">calibrate your camera before midnight, then test a bite or start right away.</p>
           <p class="lab">face &amp; hand tracking</p>
           <div class="meter" aria-hidden="true"><div class="mfill" id="mfill"></div><div class="mmark" id="mmark"></div></div>
           <div class="mrow"><span id="mstate">calibrating resting face…</span><span>test bites: <b id="testN">0</b></span></div>
+          <ul class="tips">
+            <li><b>relax your face</b> for a moment so it can calibrate.</li>
+            <li><b>pinch a grape &amp; eat it</b> to test that each bite counts.</li>
+            <li><b>any grape colour works</b> — smiling won't false-trigger.</li>
+          </ul>
           <div class="ctl">
             <label for="sens">sensitivity <input type="range" id="sens" min="50" max="200" value="100"></label>
             <label for="showm">show face &amp; hand overlay <input type="checkbox" id="showm" checked></label>
           </div>
-          <p class="note">keep a relaxed face for a moment to calibrate, then pinch a grape and eat it to test. works with any grape colour — smiling won't false-trigger.</p>
           <div class="row"><button class="lk" id="recal" type="button">re-calibrate face</button></div>
         </div>
         <div class="stack"><button class="btn p" id="go" type="button">start the minute</button><button class="btn s" id="arm" type="button">arm for midnight</button></div>
@@ -299,7 +314,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </aside>
 
     <aside class="panel" id="spanel" aria-label="Clock settings">
-      <div class="phead"><span class="plab">settings</span><button class="back" id="sClose" type="button">close ✕</button></div>
+      <div class="phead" style="margin-bottom:14px"><h2 class="ptitle" style="margin:0">Settings</h2><button class="back" id="sClose" type="button">close ✕</button></div>
       <div id="sBody">
         <p class="lab">plate</p>
         <div class="tempo" role="radiogroup" aria-label="Plate style"><button type="button" role="radio" aria-checked="true" data-p="garden">garden</button><button type="button" role="radio" aria-checked="false" data-p="stoneware">stoneware</button><button type="button" role="radio" aria-checked="false" data-p="porcelain">porcelain</button><button type="button" role="radio" aria-checked="false" data-p="rose">rose</button></div>
@@ -490,8 +505,9 @@ $('#snd').addEventListener('click',function(){soundOn=!soundOn;this.setAttribute
 /* ---------- state ---------- */
 var state='home',tempoMs=5000,camOn=false,stream=null,mode='camera',round=null;
 function setSet(o){app.dataset.settings=o?'open':'closed';var t=$('#setBtn');if(t)t.setAttribute('aria-pressed',o)}
-var TITLES={config:'set the table',setup:'get ready',armed:'armed',run:'go',finale:'done'};
-function setState(s){state=s;app.dataset.state=s;if(s!=='config'&&s!=='setup')setSet(false);var t=$('#ptitle');if(t)t.textContent=TITLES[s]||'';if(s!=='home'){var st=$('#stage');st.style.setProperty('--rx','0deg');st.style.setProperty('--ry','0deg')}}
+var TITLES={config:'1. Set the Table',setup:'2. Get Ready',armed:'3. Waiting for Midnight',run:'Go!',finale:'Done!'};
+var STEPS={config:'step 1 of 2',setup:'step 2 of 2',armed:'armed for midnight',run:'60s lap',finale:'all done'};
+function setState(s){state=s;app.dataset.state=s;if(s!=='config'&&s!=='setup')setSet(false);var t=$('#ptitle');if(t)t.textContent=TITLES[s]||'';var stp=$('#pstep');if(stp)stp.textContent=STEPS[s]||'';if(s!=='home'){var st=$('#stage');st.style.setProperty('--rx','0deg');st.style.setProperty('--ry','0deg')}}
 function say(b,s){$('#sayBig').textContent=b||'';$('#saySub').textContent=s||'';var q=$('#sayBig2');if(q)q.textContent=b||''}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove('on')},1600)}
 function live(t){$('#live').textContent=t}
@@ -838,7 +854,7 @@ function startCam(){
   stream=s;vid.srcObject=stream;var p=vid.play();
   return(p&&p.then?p:Promise.resolve()).catch(function(){});
  }).then(function(){
-  camOn=true;mode='camera';app.dataset.cam='on';$('#camTools').hidden=false;$('#testN').textContent='0';
+  camOn=true;mode='camera';app.dataset.cam='on';$('#camTools').hidden=false;$('#tapIntro').hidden=true;$('#camOff').hidden=false;$('#testN').textContent='0';
   $('#runHint').textContent='pinch a grape to your mouth and bite (spacebar or + also works)';
   $('#mfill').style.width='0%';$('#mstate').textContent='loading tracker…';
   setState('setup');window.scrollTo(0,0);
@@ -860,7 +876,7 @@ function startCam(){
  });
 }
 $('#camStart').addEventListener('click',startCam);
-$('#tapMode').addEventListener('click',function(){stopCam();mode='tap';$('#camTools').hidden=true;$('#runHint').textContent='tap + (or the clock, or space) each time you swallow a grape';setState('setup')});
+$('#tapMode').addEventListener('click',function(){stopCam();mode='tap';$('#camTools').hidden=true;$('#tapIntro').hidden=false;$('#camOff').hidden=true;$('#runHint').textContent='tap + (or the clock, or space) each time you swallow a grape';setState('setup')});
 $('#camOff').addEventListener('click',function(){stopCam();setState('config')});
 
 /* ---------- round ---------- */
