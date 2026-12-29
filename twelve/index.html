@@ -129,15 +129,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .name-inp:focus{outline:none;border-color:var(--grape);background:#fff}
 .name-inp::placeholder{color:var(--mute);opacity:.75}
 .combo-lab{margin:18px 0 0;text-align:center;font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.plates{display:flex;justify-content:center;gap:12px;margin:12px 0 8px}
+.plates{display:flex;justify-content:center;gap:10px;margin:14px 0 10px}
 .plates.shake{animation:shake .38s ease}
 @keyframes shake{20%{transform:translateX(-7px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}100%{transform:none}}
-.pslot{width:58px;height:58px;border-radius:50%;padding:0;border:1.5px solid rgba(20,20,24,.15);background:radial-gradient(circle at 38% 30%,#fff,#f1ede3);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px rgba(20,20,24,.07),0 3px 10px rgba(20,20,40,.08);display:grid;place-items:center;position:relative;transition:border-color .18s,transform .15s}
+.pslot{width:clamp(64px,16.5vw,74px);height:clamp(64px,16.5vw,74px);flex:0 0 auto;border-radius:50%;padding:0;border:1.5px solid rgba(20,20,24,.15);background:radial-gradient(circle at 38% 30%,#fff,#f1ede3);box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 7px rgba(20,20,24,.07),0 3px 10px rgba(20,20,40,.08);display:grid;place-items:center;position:relative;transition:border-color .18s,transform .15s}
 .pslot.next{border-color:var(--grape);border-style:dashed}
 .pslot.filled{cursor:pointer}
 .pslot.filled:hover{transform:scale(1.06);border-color:rgba(20,20,24,.35)}
-.pslot img{width:28px;height:38px;object-fit:contain;pointer-events:none;animation:gpop .28s cubic-bezier(.22,1.35,.36,1) both}
-@keyframes gpop{from{opacity:0;transform:scale(.35) rotate(-14deg)}to{opacity:1;transform:none}}
+.pslot img{width:28px;height:38px;object-fit:contain;pointer-events:none;transform:rotate(25deg);animation:gpop .28s cubic-bezier(.22,1.35,.36,1) both}
+@keyframes gpop{from{opacity:0;transform:scale(.35) rotate(-5deg)}to{opacity:1;transform:rotate(25deg)}}
 .combo-acts{display:flex;justify-content:center;gap:16px;min-height:24px;margin-bottom:4px}
 .gpicks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 6px}
 .gpick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:11px 6px 9px;border-radius:13px;border:1px solid var(--line);background:#fafaf7;transition:transform .14s,border-color .15s,background .15s}
