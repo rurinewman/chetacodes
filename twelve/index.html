@@ -104,7 +104,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ov{opacity:0;transition:opacity .2s;pointer-events:none}#ov.on{opacity:1}
 .clock{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);transition:left .5s,top .5s,width .5s,height .5s;pointer-events:none}
 .clock svg{width:100%;height:100%;display:block;overflow:visible}
-[data-cam=on] .clock{left:calc(100% - 62px);top:62px;width:100px;height:100px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+[data-cam=on] .clock{left:calc(100% - 83px);top:83px;width:138px;height:138px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.48))}
 [data-cam=on] .clock .detail{display:none}
 .toast{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:500 13px var(--sans);letter-spacing:.02em;color:#fff;text-shadow:0 1px 8px #000,0 0 3px #000;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
@@ -206,6 +206,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .result{display:none;position:relative;z-index:5;max-width:580px;margin:0 auto;padding:10px 20px 60px}
 [data-state=result] .result{display:block}
 [data-state=result] .board{display:none}
+.result.has-rec{max-width:980px}
+.res-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+@media (min-width:900px){
+ .result.has-rec .res-grid{grid-template-columns:minmax(300px,420px) minmax(360px,1fr);gap:36px;align-items:center}
+}
+.rec-wrap{display:flex;flex-direction:column;gap:12px}
+.rec-card{position:relative;aspect-ratio:3/4;width:100%;border-radius:18px;overflow:hidden;background:#0a0b10;border:1px solid var(--line);box-shadow:0 24px 60px rgba(20,20,40,.22)}
+.rec-card video{width:100%;height:100%;object-fit:cover;display:block;background:#0a0b10}
+.rec-note{margin:0;text-align:center;font:400 12px var(--sans);color:var(--mute)}
+.rec-acts{display:flex;gap:10px}
+.rec-acts .btn{flex:1}
 .poster{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(20,20,40,.12)}
 .eyebrow2{font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0}
 .score{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
@@ -265,6 +276,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  #setBtn .set-ic,#howBtn .how-ic{width:22px;height:22px}
  #snd .snd-ic{width:34px;height:22px}
  .nav-lab{font-size:8px;letter-spacing:.07em}
+ [data-cam=on] .clock{left:calc(100% - 71px);top:71px;width:118px;height:118px}
 }
 </style>
 <main class="app" id="app" data-state="home" data-cam="off" data-settings="closed">
@@ -349,7 +361,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="stack"><button class="btn p" id="camStart" type="button">start camera</button><button class="btn s" id="tapMode" type="button">no camera? tap mode</button></div>
         <p class="msg" id="homeMsg" role="status" aria-live="polite"></p>
         <p class="mid">your midnight is in <b id="cd3">…</b></p>
-        <p class="priv">your video never leaves this page. it isn't recorded, saved or sent anywhere.</p>
+        <p class="priv">your video stays on this device. it's only saved if you choose to download it.</p>
         <div class="srow"><button class="lk" id="openCust" type="button">customize plate &amp; grapes</button><button class="lk" id="saveClkLk" type="button">save / open a clock</button></div>
       </div>
       <div class="sec" id="pSetup">
@@ -406,16 +418,28 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="how" id="how" hidden><b>how it works</b><ol><li>click the clock, pick a plate, a colour and your grapes.</li><li>start the camera. it tracks your hand pinching a grape to your mouth and opening for a bite, while ignoring smiles.</li><li>eat twelve before the hand makes one lap. each grape you finish by its 5-second slot counts as on time.</li></ol></div>
 
   <section class="result" id="resultUI">
-    <article class="poster" id="poster">
-      <p class="eyebrow2" id="rEyebrow">twelve grapes</p>
-      <div class="score"><span id="rScore">0</span><small>/ 12 on time</small></div>
-      <p class="tline" id="rTime"></p>
-      <p class="verdict" id="rVerdict"></p>
-      <div class="dots" id="rDots" aria-hidden="true"></div>
-      <ol class="cells" id="rMonths"></ol>
-      <div class="acts"><button class="btn p" id="copy" type="button">copy my result</button><button class="btn s" id="again" type="button">go again</button></div>
-      <p class="copied" id="copied" aria-live="polite"></p>
-    </article>
+    <div class="res-grid">
+      <div class="rec-wrap" id="recWrap" hidden>
+        <div class="rec-card">
+          <video id="recVid" controls playsinline loop></video>
+        </div>
+        <div class="rec-acts">
+          <button class="btn p" id="dlRec" type="button">download video</button>
+          <button class="btn s" id="shareRec" type="button" hidden>share</button>
+        </div>
+        <p class="rec-note" id="recNote">saved locally — never uploaded anywhere.</p>
+      </div>
+      <article class="poster" id="poster">
+        <p class="eyebrow2" id="rEyebrow">twelve grapes</p>
+        <div class="score"><span id="rScore">0</span><small>/ 12 on time</small></div>
+        <p class="tline" id="rTime"></p>
+        <p class="verdict" id="rVerdict"></p>
+        <div class="dots" id="rDots" aria-hidden="true"></div>
+        <ol class="cells" id="rMonths"></ol>
+        <div class="acts"><button class="btn p" id="copy" type="button">copy my result</button><button class="btn s" id="again" type="button">go again</button></div>
+        <p class="copied" id="copied" aria-live="polite"></p>
+      </article>
+    </div>
   </section>
   <div class="sr" id="live" role="status" aria-live="polite"></div>
 </main>
@@ -758,10 +782,11 @@ function getBlendshapeScore(blendshapes,name){
 class GrapeEatingDetector{
  constructor(options={}){
   this.maxGrapes=options.maxGrapes??12;
-  this.cooldownMs=options.cooldownMs??1800;
-  this.manualCooldownMs=options.manualCooldownMs??250;
+  this.cooldownMs=options.cooldownMs??650;
+  this.minCooldownMs=options.minCooldownMs??380;
+  this.manualCooldownMs=options.manualCooldownMs??200;
   this.biteWindowMs=options.biteWindowMs??2500;
-  this.biteHoldMs=options.biteHoldMs??110;
+  this.biteHoldMs=options.biteHoldMs??55;
   this.baseHandDist=options.baseHandDist??0.09;
   this.pinchThreshold=options.pinchThreshold??0.065;
   this.sensitivity=options.sensitivity??1.0;
@@ -1010,11 +1035,15 @@ class GrapeEatingDetector{
   let holdProgress=0;
 
   if(this.cvState==='cooldown'){
-   if(nowMs-this.lastEatMs>=this.cooldownMs){this.cvState='idle';this.biteHoldStartMs=0}
+   const dtCool=nowMs-this.lastEatMs;
+   if(dtCool>=this.cooldownMs||(!isHandApproaching&&dtCool>=this.minCooldownMs)){
+    this.cvState='idle';this.biteHoldStartMs=0;
+   }
   }else if(this.cvState==='idle'){
    this.biteHoldStartMs=0;
    if(isHandApproaching&&isDepthValid&&(isPinching||isHandInMouth)){
     this.cvState='approaching';this.approachStartMs=nowMs;
+    if(isHandInMouth&&isMouthOpen){this.biteHoldStartMs=nowMs}
    }
   }else if(this.cvState==='approaching'){
    if(nowMs-this.approachStartMs>this.biteWindowMs||!isHandApproaching){
@@ -1036,7 +1065,7 @@ class GrapeEatingDetector{
    if(nowMs-this.biteStartMs>this.biteWindowMs){
     this.cvState='idle';this.sawMouthClosed=false;this.sawHandExit=false;
    }else{
-    if(isMouthClosed)this.sawMouthClosed=true;
+    if(isMouthClosed||(!isHandInMouth&&jawDelta<0.16/this.sensitivity))this.sawMouthClosed=true;
     if(!isHandInMouth||!isPinching)this.sawHandExit=true;
     if(this.sawMouthClosed&&this.sawHandExit){
      this.cvState='cooldown';
@@ -1181,6 +1210,156 @@ $('#camStart').addEventListener('click',startCam);
 $('#tapMode').addEventListener('click',function(){stopCam();mode='tap';$('#camTools').hidden=true;$('#tapIntro').hidden=false;$('#camOff').hidden=true;$('#runHint').textContent='tap + (or the clock, or space) each time you swallow a grape';setState('setup')});
 $('#camOff').addEventListener('click',function(){stopCam();setState('config')});
 
+/* ---------- video recorder (camera + clock overlay) ---------- */
+var recState={recorder:null,chunks:[],url:null,blob:null,ext:'webm',mime:'video/webm',raf:0,active:false,plateImg:null,grapeImg:null};
+var recCv=document.createElement('canvas');recCv.width=720;recCv.height=960;
+var recCtx=recCv.getContext('2d');
+function clearRecUrl(){
+ if(recState.url){try{URL.revokeObjectURL(recState.url)}catch(e){}recState.url=null}
+ recState.blob=null;
+ var rv=$('#recVid');if(rv){rv.pause();rv.removeAttribute('src');rv.load()}
+ $('#recWrap').hidden=true;
+ $('#resultUI').classList.remove('has-rec');
+}
+function pickRecMime(){
+ if(typeof MediaRecorder==='undefined')return null;
+ var cands=[
+  {mime:'video/mp4;codecs=avc1.42E01E',ext:'mp4'},
+  {mime:'video/mp4',ext:'mp4'},
+  {mime:'video/webm;codecs=vp9',ext:'webm'},
+  {mime:'video/webm;codecs=vp8',ext:'webm'},
+  {mime:'video/webm',ext:'webm'}
+ ];
+ for(var i=0;i<cands.length;i++){
+  if(!MediaRecorder.isTypeSupported||MediaRecorder.isTypeSupported(cands[i].mime))return cands[i];
+ }
+ return {mime:'',ext:'webm'};
+}
+function cacheClockArt(){
+ var svg=document.createElementNS(NS,'svg');
+ svg.setAttribute('xmlns',NS);svg.setAttribute('viewBox','0 0 400 400');svg.setAttribute('width','400');svg.setAttribute('height','400');
+ var defs=$('#face defs').cloneNode(true);svg.appendChild(defs);
+ var pa=$('#plateArt').cloneNode(true);
+ // Hide fine details to match the corner clock look
+ pa.querySelectorAll('.detail').forEach(function(d){d.remove()});
+ svg.appendChild(pa);
+ var xml=new XMLSerializer().serializeToString(svg);
+ var pImg=new Image();
+ pImg.onload=function(){recState.plateImg=pImg};
+ pImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+ var l=look(),gImg=new Image();
+ gImg.onload=function(){recState.grapeImg=gImg};
+ gImg.src=l.o.src;
+}
+function drawRecFrame(){
+ if(!recState.active)return;
+ var W=recCv.width,H=recCv.height;
+ recCtx.fillStyle='#0a0b10';recCtx.fillRect(0,0,W,H);
+ if(vid.videoWidth&&vid.videoHeight){
+  var vw=vid.videoWidth,vh=vid.videoHeight,sc=Math.max(W/vw,H/vh),dw=vw*sc,dh=vh*sc,dx=(W-dw)/2,dy=(H-dh)/2;
+  recCtx.save();recCtx.translate(W,0);recCtx.scale(-1,1);
+  recCtx.drawImage(vid,dx,dy,dw,dh);
+  recCtx.restore();
+ }
+ // Draw corner clock (236x236 in top-right of 720x960 frame)
+ var cs=236,cx=W-cs-24,cy=24,ccx=cx+cs/2,ccy=cy+cs/2,ks=cs/400;
+ recCtx.save();
+ recCtx.shadowColor='rgba(0,0,0,0.45)';recCtx.shadowBlur=18;recCtx.shadowOffsetY=6;
+ if(recState.plateImg){recCtx.drawImage(recState.plateImg,cx,cy,cs,cs)}
+ recCtx.restore();
+ // Draw grapes (or gold pip if eaten)
+ var P=PL[plate],l=look(),gw=34*P.gs*ks,gh=gw*l.o.h/l.o.w,eatenN=round?round.eaten.length:0;
+ for(var i=0;i<12;i++){
+  var d=(i+1)*30,pp=pol(RG,d),gx=cx+pp[0]*ks,gy=cy+pp[1]*ks;
+  if(i<eatenN){
+   recCtx.save();
+   recCtx.beginPath();recCtx.arc(gx,gy,4.5*ks,0,Math.PI*2);
+   recCtx.fillStyle=round.eaten[i].sweet?'#B08A3E':'#C9B98F';recCtx.fill();
+   recCtx.restore();
+  }else if(recState.grapeImg){
+   var jit=(((i*37)%9)-4)*1.6,gsc=P.gs*(.95+((i*13)%5)*.025)/P.gs,fx=(i%2?-1:1);
+   recCtx.save();recCtx.translate(gx,gy);recCtx.rotate((d+jit)*Math.PI/180);recCtx.scale(gsc*fx,gsc);
+   recCtx.drawImage(recState.grapeImg,-gw/2,-gh*0.62,gw,gh);
+   recCtx.restore();
+  }
+ }
+ // Draw live brass clock hand
+ var el_=round?(performance.now()-round.t0)/1000:0;
+ var deg=el_>0?Math.min(360,el_*6):0;
+ var hl=P.hl*ks;
+ recCtx.save();recCtx.translate(ccx,ccy);recCtx.rotate(deg*Math.PI/180);
+ recCtx.shadowColor='rgba(42,29,8,0.42)';recCtx.shadowBlur=5;recCtx.shadowOffsetX=2;recCtx.shadowOffsetY=3;
+ recCtx.beginPath();recCtx.moveTo(0,16*ks);recCtx.lineTo(-3*ks,4*ks);recCtx.lineTo(0,-hl);recCtx.lineTo(3*ks,4*ks);recCtx.closePath();
+ recCtx.fillStyle='#DFBF78';recCtx.fill();recCtx.lineWidth=1;recCtx.strokeStyle='rgba(107,79,28,0.6)';recCtx.stroke();
+ recCtx.beginPath();recCtx.arc(0,0,9*ks,0,Math.PI*2);recCtx.fillStyle='#B08A3E';recCtx.fill();recCtx.stroke();
+ recCtx.restore();
+ // Subtle count pill bottom-left
+ var cnt=round?round.eaten.length:0;
+ var tLeft=round?Math.max(0,el_>0?60-el_:60):60;
+ recCtx.save();
+ recCtx.font='500 26px "DM Sans",system-ui,sans-serif';
+ recCtx.fillStyle='rgba(20,20,24,0.52)';
+ var pill=cnt+' / 12  ·  '+tLeft.toFixed(1)+'s';
+ var pw=recCtx.measureText(pill).width+34;
+ recCtx.beginPath();
+ if(recCtx.roundRect)recCtx.roundRect(24,H-74,pw,48,24);else recCtx.rect(24,H-74,pw,48);
+ recCtx.fill();
+ recCtx.fillStyle='#fff';recCtx.textBaseline='middle';recCtx.fillText(pill,41,H-50);
+ recCtx.restore();
+ recState.raf=requestAnimationFrame(drawRecFrame);
+}
+function startRecording(){
+ clearRecUrl();
+ if(!camOn||!vid.videoWidth||typeof MediaRecorder==='undefined'||!recCv.captureStream)return;
+ var pick=pickRecMime();if(!pick)return;
+ cacheClockArt();
+ recState.chunks=[];recState.ext=pick.ext;recState.mime=pick.mime||'video/webm';recState.active=true;
+ recState.raf=requestAnimationFrame(drawRecFrame);
+ try{
+  var cStream=recCv.captureStream(30);
+  var opts=pick.mime?{mimeType:pick.mime,videoBitsPerSecond:2800000}:{videoBitsPerSecond:2800000};
+  var mr=new MediaRecorder(cStream,opts);
+  mr.ondataavailable=function(e){if(e.data&&e.data.size>0)recState.chunks.push(e.data)};
+  mr.onstop=function(){
+   cancelAnimationFrame(recState.raf);recState.active=false;
+   if(recState.chunks.length){
+    var b=new Blob(recState.chunks,{type:recState.mime});
+    recState.blob=b;
+    recState.url=URL.createObjectURL(b);
+    var rv=$('#recVid');rv.src=recState.url;
+    if(state==='result'){
+     $('#recWrap').hidden=false;$('#resultUI').classList.add('has-rec');
+     rv.play().catch(function(){});
+    }
+    var canSh=false;
+    try{var f=new File([b],'twelve-grapes.'+recState.ext,{type:recState.mime});canSh=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+    $('#shareRec').hidden=!canSh;
+   }
+  };
+  recState.recorder=mr;
+  mr.start(250);
+ }catch(e){recState.active=false;cancelAnimationFrame(recState.raf)}
+}
+function stopRecording(discard){
+ recState.active=false;cancelAnimationFrame(recState.raf);
+ if(recState.recorder&&recState.recorder.state!=='inactive'){
+  if(discard){recState.chunks=[];recState.recorder.onstop=null}
+  try{recState.recorder.stop()}catch(e){}
+ }
+ recState.recorder=null;
+}
+$('#dlRec').addEventListener('click',function(){
+ if(!recState.url)return;
+ var a=document.createElement('a');
+ a.href=recState.url;a.download='twelve-grapes-'+(round?round.year:nextMid().getFullYear())+'.'+recState.ext;
+ document.body.appendChild(a);a.click();document.body.removeChild(a);
+});
+$('#shareRec').addEventListener('click',function(){
+ if(!recState.blob||!navigator.share)return;
+ var f=new File([recState.blob],'twelve-grapes-'+(round?round.year:nextMid().getFullYear())+'.'+recState.ext,{type:recState.mime});
+ navigator.share({files:[f],title:'Twelve Grapes · chetacodes'}).catch(function(){});
+});
+
 /* ---------- round ---------- */
 var raf=0;
 function startRound(t0,pre){
@@ -1189,6 +1368,7 @@ function startRound(t0,pre){
  detector.resetRound();
  setState('run');setHand(0,false);$('#hCount').textContent='0';$('#hTime').textContent='60.0';$('#hPace').textContent='';$('#hPace').classList.remove('late');
  $('#cue').setAttribute('opacity',0);
+ startRecording();
  cancelAnimationFrame(raf);raf=requestAnimationFrame(runFrame);
 }
 var lastSec=-9;
@@ -1232,6 +1412,7 @@ document.addEventListener('keydown',function(e){
 });
 function finish(all){
  if(!round||round.done)return;round.done=true;cancelAnimationFrame(raf);
+ stopRecording(false);
  setState('finale');$('#cue').setAttribute('opacity',0);
  if(all){bell();setTimeout(bell,350);say('Happy '+round.year,'twelve in '+round.eaten[11].t.toFixed(1)+' seconds');burst(3)}
  else{thud();say('time','the minute is up')}
@@ -1247,7 +1428,9 @@ function showResult(){
  var dots=$('#rDots'),ml=$('#rMonths');dots.innerHTML='';ml.innerHTML='';
  rs.forEach(function(k,j){var d=document.createElement('i');d.className=k;dots.appendChild(d);
   var li=document.createElement('li');li.className=k;li.innerHTML='<b>'+(j+1)+'</b>'+(j<e.length?e[j].t.toFixed(1)+'s':'missed');ml.appendChild(li)});
- setState('result');window.scrollTo(0,0);round.res={rs:rs,sw:sw,fin:fin}}
+ setState('result');
+ if(recState.url){$('#recWrap').hidden=false;$('#resultUI').classList.add('has-rec');$('#recVid').play().catch(function(){})}
+ window.scrollTo(0,0);round.res={rs:rs,sw:sw,fin:fin}}
 $('#copy').addEventListener('click',function(){
  var r=round&&round.res;if(!r)return;
  var g=r.rs.map(function(k){return k==='sweet'?'🍇':k==='tart'?'🟢':'⬛'}).join('');
@@ -1256,7 +1439,7 @@ $('#copy').addEventListener('click',function(){
  function fb(){var t=document.createElement('textarea');t.className='manual';t.value=txt;t.readOnly=true;c.innerHTML='';c.appendChild(t);t.focus();t.select();c.dataset.m=1}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){c.textContent='copied.'},fb)}else fb()}catch(e){fb()}});
 $('#again').addEventListener('click',function(){$('#copied').textContent='';stopRoundUI();setState(camOn||mode==='tap'?'setup':'config')});
-function stopRoundUI(){round=null;detector.resetRound();say('','');for(var i=0;i<12;i++){$('#gp'+i).className.baseVal='gp'}setHand(0,false);$('#cue').setAttribute('opacity',0)}
+function stopRoundUI(){stopRecording(true);clearRecUrl();round=null;detector.resetRound();say('','');for(var i=0;i<12;i++){$('#gp'+i).className.baseVal='gp'}setHand(0,false);$('#cue').setAttribute('opacity',0)}
 $('#go').addEventListener('click',function(){ac();startRound(performance.now()+3000,true)});
 $('#quit').addEventListener('click',function(){if(round)round.done=true;cancelAnimationFrame(raf);stopRoundUI();setState(camOn||mode==='tap'?'setup':'config')});
 
