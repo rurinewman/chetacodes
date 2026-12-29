@@ -22,10 +22,12 @@
 <meta name="twitter:description" content="twelve grapes, sixty seconds, and your camera keeps the time. by chetacodes.">
 <meta name="twitter:image" content="https://chetacodes.com/og-image.png">
 <meta name="claude:search" content="A New Year's Eve helper for the Spanish tradition of eating twelve grapes at midnight, finishing within one minute. A light, airy portfolio-style page with a floating 3D plate clock in the middle. Click the clock and it zooms in with a settings panel on the right: pick a plate style, colour and grapes. Your camera can watch for grapes being eaten using colour tracking and count each one, or use tap mode. A small clock sweeps one lap per minute so you can see if you are on pace. Nothing leaves your browser.">
+<link rel="preload" href="fonts/KGMakesYouStronger.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <style>
-@font-face{font-family:'KG Makes You Stronger';src:url('fonts/KGMakesYouStronger.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'KG Makes You Stronger';src:url('fonts/KGMakesYouStronger.woff') format('woff'),url('fonts/KGMakesYouStronger.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 :root{--bg:#F4F4F1;--ink:#17171a;--mute:#74746f;--line:rgba(20,20,24,.12);--card:#fff;--grape:#6A3FA6;--leaf:#6f8f2f;--ruby:#c4505a;--brass:#B08A3E;--display:'KG Makes You Stronger',cursive;--sans:'DM Sans',system-ui,sans-serif;color-scheme:light only}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-tap-highlight-color:transparent;touch-action:manipulation;overflow-x:hidden}
@@ -82,8 +84,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 [data-state]:not([data-state=home]) .hl{opacity:0;translate:-60px 0;pointer-events:none}
 [data-state]:not([data-state=home]) .hr{opacity:0;translate:60px 0;pointer-events:none}
 /* stage */
-.stage{position:absolute;left:calc(50% + var(--hx));top:44%;width:var(--hs);aspect-ratio:1;transform:translate(-50%,-50%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:flat;transition:left .9s cubic-bezier(.65,0,.2,1),top .9s cubic-bezier(.65,0,.2,1),width .9s cubic-bezier(.65,0,.2,1),transform .25s ease-out;z-index:3}
+.stage{position:absolute;left:calc(50% + var(--hx));top:44%;width:var(--hs);aspect-ratio:1;transform:translate(-50%,-50%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:flat;transition:transform .22s ease-out;z-index:3}
 [data-state=home] .stage{cursor:pointer;animation:bob 6.5s ease-in-out infinite}
+[data-flying="1"] .stage{will-change:transform;transition:none}
+[data-flying="1"] .gin{animation-play-state:paused!important}
 @keyframes bob{50%{translate:0 -9px}}
 .taparc{font-family:var(--display);font-size:20px;font-weight:400;fill:var(--mute);letter-spacing:.3px;transition:opacity .4s,fill .2s;pointer-events:none}
 [data-state=home] .stage:hover .taparc{fill:var(--gcol,var(--leaf))}
@@ -226,7 +230,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 [data-state=home] .gin,[data-state=lock] .gin,[data-state=config] .gin,[data-state=setup] .gin,[data-state=armed] .gin{animation:gb 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.31s)}
 @keyframes gb{50%{transform:translateY(-2px)}}
 .pip{opacity:0;transition:opacity .3s .1s}
-.gp.sweet .gin,.gp.tart .gin{transform:scale(.05);opacity:0}
+.gp.sweet .gin,.gp.tart .gin,.gp.sweet .gsh,.gp.tart .gsh{transform:scale(.05);opacity:0}
+.gsh{transition:opacity .3s}
 .gp.sweet .pip{opacity:1;fill:#B08A3E}.gp.tart .pip{opacity:1;fill:#C9B98F}
 #ringflash{opacity:0}#ringflash.on{animation:rf .6s ease-out}@keyframes rf{from{opacity:.9}to{opacity:0}}
 /* narrow screens: simple stack */
@@ -264,7 +269,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <main class="app" id="app" data-state="home" data-cam="off" data-settings="closed">
   <header class="nav">
-    <a class="brand" href="../" id="brand" aria-label="chetacodes home"><img class="brand-ic" src="assets/chetacodes-icon.png" alt=""><span>chetacodes</span></a>
+    <a class="brand" href="../" id="brand" aria-label="chetacodes home"><img class="brand-ic" src="assets/chetacodes-icon.webp" width="44" height="44" decoding="async" alt=""><span>chetacodes</span></a>
     <nav><button id="setBtn" type="button" aria-label="Settings" title="Settings"><svg class="set-ic" viewBox="0 0 100 100" aria-hidden="true"><path d="M43.7 13.5L44.6 4.3L55.4 4.3L56.3 13.5A37 37 0 0 1 71.3 19.8L78.4 13.9L86.1 21.6L80.2 28.7A37 37 0 0 1 86.5 43.7L95.7 44.6L95.7 55.4L86.5 56.3A37 37 0 0 1 80.2 71.3L86.1 78.4L78.4 86.1L71.3 80.2A37 37 0 0 1 56.3 86.5L55.4 95.7L44.6 95.7L43.7 86.5A37 37 0 0 1 28.7 80.2L21.6 86.1L13.9 78.4L19.8 71.3A37 37 0 0 1 13.5 56.3L4.3 55.4L4.3 44.6L13.5 43.7A37 37 0 0 1 19.8 28.7L13.9 21.6L21.6 13.9L28.7 19.8A37 37 0 0 1 43.7 13.5Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.4 27.3A25 25 0 1 1 27.3 39.4" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="32.3" cy="32.3" r="3.4" fill="currentColor" stroke="none"/><circle cx="50" cy="50" r="11.5" fill="none" stroke="currentColor" stroke-width="1.55"/></svg><span class="nav-lab">settings</span></button><button id="howBtn" type="button" aria-label="How it works" title="How it works"><svg class="how-ic" viewBox="0 0 100 88" aria-hidden="true"><path d="M50 2.2C80 2.2 98 17.6 98 39.6C98 60.5 78 73.7 54 73.7C46 80.3 32 85.8 20 85.8C18 85.8 19 83.6 22 81.4C27 78.1 32 74.8 33 72.6C13 67.1 2 55 2 39.6C2 17.6 20 2.2 50 2.2Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 26.4C40 15.4 54 14.3 58 20.9C62 27.5 50 38.5 49 51.7" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="61" r="3.4" fill="currentColor"/></svg><span class="nav-lab">how it works</span></button><button id="snd" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg class="snd-ic" viewBox="0 0 100 40" aria-hidden="true"><g class="snd-wave" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path class="w1" d="M0 20C8.5 20 12 1 21 1C32 1 40 39 52 39C64 39 69 12 80 12C89 12 93 20 100 20"/><path class="w2" d="M0 20C6 20 9 26 14 26C23 26 28 12 37 12C49 12 58 39 71 39C84 39 89 20 100 20"/><path class="w3" d="M23 34C26 38 29 39 32 39C47 39 54 1 64 1C74 1 79 24.5 88 24.5C92 24.5 94 20 100 20"/></g><line class="snd-flat" x1="0" y1="20" x2="100" y2="20" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span class="nav-lab">sound</span></button></nav>
   </header>
   <section class="board" id="board">
@@ -295,6 +300,7 @@ button{font:inherit;color:inherit;cursor:pointer}
             <filter id="gshadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="2.4" dy="4.6" stdDeviation="2.6" flood-color="#2a1d08" flood-opacity=".4"/></filter>
             <filter id="soft"><feGaussianBlur stdDeviation=".55"/></filter>
             <filter id="pblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+            <radialGradient id="gshad" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a1d08" stop-opacity=".36"/><stop offset=".62" stop-color="#2a1d08" stop-opacity=".16"/><stop offset="1" stop-color="#2a1d08" stop-opacity="0"/></radialGradient>
             <linearGradient id="hb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5d22"/><stop offset=".38" stop-color="#F0D690"/><stop offset=".62" stop-color="#C9A24C"/><stop offset="1" stop-color="#7a5d22"/></linearGradient>
             <radialGradient id="hub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F6E1A3"/><stop offset=".5" stop-color="#B08A3E"/><stop offset="1" stop-color="#5b431a"/></radialGradient>
             <radialGradient id="vign" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#3a2a1a" stop-opacity="0"/><stop offset="1" stop-color="#3a2a1a" stop-opacity=".22"/></radialGradient>
@@ -303,7 +309,7 @@ button{font:inherit;color:inherit;cursor:pointer}
           </defs>
           <g id="plateArt"></g>
           <circle id="ringflash" cx="200" cy="200" r="198" fill="none" stroke="#B08A3E" stroke-width="5"/>
-          <g id="grapes" filter="url(#gshadow)"></g>
+          <g id="grapes"></g>
           <circle id="cue" r="27" fill="none" stroke="#B08A3E" stroke-width="2.5" stroke-dasharray="4 4" opacity="0"/>
           <g id="fx"></g>
           <g id="handwrap" filter="url(#hshadow)"><g id="hand"></g></g>
@@ -548,8 +554,10 @@ function buildFace(name){
  var sh=el('ellipse',{cx:CX+6,cy:CY+16,rx:186,ry:184,fill:'#2a2438','fill-opacity':.26,filter:'url(#pblur)'},A);
  ({garden:artGarden,porcelain:artPorcelain,rose:artRose,stoneware:artStoneware})[name](A);
  var G=$('#grapes');G.innerHTML='';gimgs=[];
- for(var i=0;i<12;i++){var d=(i+1)*30,pp=pol(RG,d),g=el('g',{'class':'gp',id:'gp'+i},G),gi=el('g',{'class':'gin',style:'--i:'+i},g);
+ for(var i=0;i<12;i++){var d=(i+1)*30,pp=pol(RG,d),g=el('g',{'class':'gp',id:'gp'+i},G);
   var jit=(((i*37)%9)-4)*1.6,sc=P.gs*(.95+((i*13)%5)*.025),fx=(i%2?-1:1);
+  el('ellipse',{'class':'gsh',cx:pp[0]+2.4,cy:pp[1]+4.2,rx:18*sc,ry:21*sc,fill:'url(#gshad)',transform:'rotate('+(d+jit)+' '+(pp[0]+2.4)+' '+(pp[1]+4.2)+')'},g);
+  var gi=el('g',{'class':'gin',style:'--i:'+i},g);
   var ph=el('g',{transform:'translate('+pp[0]+' '+pp[1]+') rotate('+(d+jit)+') scale('+(sc*fx)+' '+sc+')'},gi);
   gimgs.push(el('image',{preserveAspectRatio:'none'},ph));
   el('circle',{'class':'pip',cx:pp[0],cy:pp[1],r:4.5},g)}
@@ -580,9 +588,9 @@ function setSet(o){app.dataset.settings=o?'open':'closed';var t=$('#setBtn');if(
 var TITLES={lock:'Your Clock',config:'1. Set the Table',setup:'2. Get Ready',armed:'3. Waiting for Midnight',run:'Go!',finale:'Done!'};
 var stageAnim=null;
 function setState(s){
- var prev=state,st=$('#stage'),mob=matchMedia('(max-width:899px)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
- var first=(mob&&prev!==s&&prev!=='result'&&s!=='result'&&st&&st.animate)?st.getBoundingClientRect():null;
- if(stageAnim){stageAnim.cancel();stageAnim=null}
+ var prev=state,st=$('#stage'),noMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var first=(!noMotion&&prev!==s&&prev!=='result'&&s!=='result'&&st&&st.animate)?st.getBoundingClientRect():null;
+ if(stageAnim){stageAnim.cancel();stageAnim=null;delete app.dataset.flying}
  state=s;app.dataset.state=s;if(s!=='lock'&&s!=='config'&&s!=='setup')setSet(false);
  var t=$('#ptitle');if(t)t.textContent=TITLES[s]||'';
  updateSavedBar();
@@ -592,8 +600,14 @@ function setState(s){
   if(last.width>0){
    var dx=(first.left+first.width/2)-(last.left+last.width/2),dy=(first.top+first.height/2)-(last.top+last.height/2),sc=first.width/last.width;
    if(Math.abs(dx)>1||Math.abs(dy)>1||Math.abs(sc-1)>.01){
-    stageAnim=st.animate([{transform:'translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) scale('+sc.toFixed(4)+')'},{transform:'translate3d(0,0,0) scale(1)'}],{duration:720,easing:'cubic-bezier(.22,1,.36,1)'});
-    stageAnim.onfinish=function(){stageAnim=null};
+    var base=matchMedia('(max-width:899px)').matches?'':'translate(-50%,-50%) ';
+    app.dataset.flying='1';
+    stageAnim=st.animate([
+     {transform:base+'translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) scale('+sc.toFixed(4)+')'},
+     {transform:base+'translate3d(0,0,0) scale(1)'}
+    ],{duration:680,easing:'cubic-bezier(.22,1,.36,1)'});
+    var done=function(){stageAnim=null;delete app.dataset.flying};
+    stageAnim.onfinish=done;stageAnim.oncancel=done;
    }
   }
  }
@@ -1208,20 +1222,22 @@ $('#disarm').addEventListener('click',disarm);
  document.addEventListener('pointerdown',function(e){if(!how.hidden&&!how.contains(e.target)&&!howBtn.contains(e.target))how.hidden=true});
 })();
 /* ---------- sky ---------- */
-var cv=$('#sky'),cx=cv.getContext('2d'),W=0,H=0,stars=[],fw=[];
-function rs(){var dpr=Math.min(2,window.devicePixelRatio||1);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);W=innerWidth;H=innerHeight;
- stars=[]}
+var cv=$('#sky'),cx=cv.getContext('2d'),W=0,H=0,fw=[],skyRaf=0;
+function rs(){var dpr=Math.min(2,window.devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);W=innerWidth;H=innerHeight}
 addEventListener('resize',rs);rs();
-function burst(n){for(var b=0;b<n;b++)setTimeout(function(){var x=W*(.15+Math.random()*.7),y=H*(.12+Math.random()*.35),h=[40,280,130][Math.floor(Math.random()*3)];
- for(var i=0;i<46;i++){var a=Math.random()*6.28,s=1+Math.random()*3;fw.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h:h+Math.random()*30})}},b*300)}
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function sky(t){cx.clearRect(0,0,W,H);
- for(var i=0;i<stars.length;i++){var s=stars[i];cx.globalAlpha=.35+.35*Math.sin(t/1200+s.p);cx.fillStyle='#F2D8A0';cx.fillRect(s.x,s.y,s.r,s.r)}
- cx.globalAlpha=1;
+function sky(){
+ cx.clearRect(0,0,W,H);
  for(var j=fw.length-1;j>=0;j--){var p=fw[j];p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.985;p.l-=.012;if(p.l<=0){fw.splice(j,1);continue}
   cx.fillStyle='hsla('+p.h+',85%,52%,'+p.l+')';cx.fillRect(p.x,p.y,2.4,2.4)}
- requestAnimationFrame(sky)}
-if(!reduce)requestAnimationFrame(sky);
+ if(fw.length){skyRaf=requestAnimationFrame(sky)}else{skyRaf=0;cx.clearRect(0,0,W,H)}
+}
+function burst(n){
+ if(reduce)return;
+ for(var b=0;b<n;b++)setTimeout(function(){var x=W*(.15+Math.random()*.7),y=H*(.12+Math.random()*.35),h=[40,280,130][Math.floor(Math.random()*3)];
+  for(var i=0;i<46;i++){var a=Math.random()*6.28,s=1+Math.random()*3;fw.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h:h+Math.random()*30})}
+  if(!skyRaf)skyRaf=requestAnimationFrame(sky)},b*300);
+}
 
 if(location.hash==='#test')window.__t={detector:detector,setKind:function(k){gKind=k;applyLook()},bite:function(){detector.triggerManual()},undo:function(){detector.undoLast()},go:function(){startRound(performance.now()+200,true)},state:function(){return state},round:function(){return round},finish:finish};
 })();
