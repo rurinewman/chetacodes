@@ -1,0 +1,14 @@
+{
+	"name": "chetacodes",
+	"compatibility_date": "2026-12-29",
+	"observability": {
+		"enabled": true,
+		"traces": {
+			"enabled": true
+		}
+	},
+	"assets": {
+		"directory": ".",
+		"html_handling": "auto-trailing-slash"
+	}
+}
