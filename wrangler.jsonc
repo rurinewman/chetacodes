@@ -1,0 +1,8 @@
+{
+	"name": "chetacodes",
+	"compatibility_date": "2026-12-29",
+	"assets": {
+		"directory": ".",
+		"html_handling": "auto-trailing-slash"
+	}
+}
