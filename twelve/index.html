@@ -747,7 +747,7 @@ function updCd(){var t=fmtCd(nextMid()-Date.now());$('#cd').textContent=t;$('#cd
 setInterval(updCd,1000);updCd();
 
 /* ---------- MediaPipe face + hand eating detector ---------- */
-const UPPER_LIP=13,LOWER_LIP=14,LEFT_CORNER=61,RIGHT_CORNER=291,THUMB_TIP=4,INDEX_TIP=8;
+const UPPER_LIP=13,LOWER_LIP=14,LEFT_CORNER=61,RIGHT_CORNER=291,FACE_LEFT=234,FACE_RIGHT=454,WRIST=0,THUMB_TIP=4,INDEX_TIP=8,MIDDLE_MCP=9;
 function dist2D(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function getBlendshapeScore(blendshapes,name){
  if(!blendshapes||!blendshapes.length||!blendshapes[0].categories)return 0;
@@ -761,7 +761,8 @@ class GrapeEatingDetector{
   this.cooldownMs=options.cooldownMs??1800;
   this.manualCooldownMs=options.manualCooldownMs??250;
   this.biteWindowMs=options.biteWindowMs??2500;
-  this.baseHandDist=options.baseHandDist??0.13;
+  this.biteHoldMs=options.biteHoldMs??110;
+  this.baseHandDist=options.baseHandDist??0.09;
   this.pinchThreshold=options.pinchThreshold??0.065;
   this.sensitivity=options.sensitivity??1.0;
   this.baselineSamplesTarget=options.baselineSamplesTarget??20;
@@ -784,6 +785,10 @@ class GrapeEatingDetector{
 
   this.cvState='idle';
   this.approachStartMs=0;
+  this.biteHoldStartMs=0;
+  this.biteStartMs=0;
+  this.sawMouthClosed=false;
+  this.sawHandExit=false;
   this.lastEatMs=0;
 
   this.baselineSamples=[];
@@ -864,6 +869,10 @@ class GrapeEatingDetector{
   this.lastVideoTime=-1;
   this.cvState='idle';
   this.approachStartMs=0;
+  this.biteHoldStartMs=0;
+  this.biteStartMs=0;
+  this.sawMouthClosed=false;
+  this.sawHandExit=false;
   window.addEventListener('keydown',this._handleKeyDown);
   this._loop();
  }
@@ -878,6 +887,10 @@ class GrapeEatingDetector{
   this.eatenTimestamps=[];
   this.cvState='idle';
   this.approachStartMs=0;
+  this.biteHoldStartMs=0;
+  this.biteStartMs=0;
+  this.sawMouthClosed=false;
+  this.sawHandExit=false;
   this.lastEatMs=0;
  }
 
@@ -955,32 +968,83 @@ class GrapeEatingDetector{
 
   let minHandDist=Infinity;
   let isPinching=false;
-  const handThresh=this.baseHandDist*this.sensitivity;
+  let depthRatio=0;
+  let isDepthValid=true;
+  let mouthWidth=0;
+  let faceWidth=0;
+  const sensScale=0.65+0.35*this.sensitivity;
+  let innerRad=this.baseHandDist*0.65*sensScale;
+  let outerRad=innerRad*1.9;
+  const maxDepthRatio=0.95+(this.sensitivity-1.0)*0.18;
 
-  if(faces.length&&hands.length){
+  if(faces.length){
    const f=faces[0];
-   const mouthCenter={x:(f[UPPER_LIP].x+f[LOWER_LIP].x)/2,y:(f[UPPER_LIP].y+f[LOWER_LIP].y)/2};
-   for(const hd of hands){
-    const thumb=hd[THUMB_TIP],index=hd[INDEX_TIP];
-    const dMin=Math.min(dist2D(thumb,mouthCenter),dist2D(index,mouthCenter));
-    if(dMin<minHandDist)minHandDist=dMin;
-    if(dist2D(thumb,index)<=this.pinchThreshold)isPinching=true;
+   mouthWidth=dist2D(f[LEFT_CORNER],f[RIGHT_CORNER]);
+   faceWidth=dist2D(f[FACE_LEFT],f[FACE_RIGHT]);
+   if(mouthWidth>0.01){
+    innerRad=Math.max(0.025,Math.min(0.14,mouthWidth*0.8*sensScale));
+    outerRad=innerRad*1.9;
+   }
+   if(hands.length){
+    const mouthCenter={x:(f[UPPER_LIP].x+f[LOWER_LIP].x)/2,y:(f[UPPER_LIP].y+f[LOWER_LIP].y)/2};
+    let bestPalm=0;
+    for(const hd of hands){
+     const thumb=hd[THUMB_TIP],index=hd[INDEX_TIP];
+     const dMin=Math.min(dist2D(thumb,mouthCenter),dist2D(index,mouthCenter));
+     if(dMin<minHandDist){
+      minHandDist=dMin;
+      bestPalm=dist2D(hd[WRIST],hd[MIDDLE_MCP]);
+     }
+     if(dist2D(thumb,index)<=this.pinchThreshold)isPinching=true;
+    }
+    if(faceWidth>0.02&&bestPalm>0){
+     depthRatio=bestPalm/faceWidth;
+     isDepthValid=depthRatio<=maxDepthRatio;
+    }
    }
   }
 
-  const isHandNear=minHandDist<=handThresh;
-  const isHandApproaching=minHandDist<=handThresh*1.45;
+  const isHandInMouth=minHandDist<=innerRad;
+  const isHandApproaching=minHandDist<=outerRad;
+  const depthBlocked=isHandApproaching&&!isDepthValid;
+  let holdProgress=0;
 
   if(this.cvState==='cooldown'){
-   if(nowMs-this.lastEatMs>=this.cooldownMs)this.cvState='idle';
+   if(nowMs-this.lastEatMs>=this.cooldownMs){this.cvState='idle';this.biteHoldStartMs=0}
   }else if(this.cvState==='idle'){
-   if(isHandApproaching&&(isPinching||isHandNear)){this.cvState='approaching';this.approachStartMs=nowMs}
+   this.biteHoldStartMs=0;
+   if(isHandApproaching&&isDepthValid&&(isPinching||isHandInMouth)){
+    this.cvState='approaching';this.approachStartMs=nowMs;
+   }
   }else if(this.cvState==='approaching'){
-   if(nowMs-this.approachStartMs>this.biteWindowMs||!isHandApproaching){this.cvState='idle'}
-   else if(isHandNear&&isMouthOpen){this.cvState='bite'}
+   if(nowMs-this.approachStartMs>this.biteWindowMs||!isHandApproaching){
+    this.cvState='idle';this.biteHoldStartMs=0;
+   }else if(isHandInMouth&&isDepthValid&&isMouthOpen){
+    if(!this.biteHoldStartMs)this.biteHoldStartMs=nowMs;
+    holdProgress=Math.min(1,(nowMs-this.biteHoldStartMs)/this.biteHoldMs);
+    if(nowMs-this.biteHoldStartMs>=this.biteHoldMs){
+     this.cvState='bite';
+     this.biteStartMs=nowMs;
+     this.sawMouthClosed=false;
+     this.sawHandExit=false;
+     this.biteHoldStartMs=0;
+    }
+   }else{
+    this.biteHoldStartMs=0;
+   }
   }else if(this.cvState==='bite'){
-   if(nowMs-this.approachStartMs>this.biteWindowMs){this.cvState='idle'}
-   else if(isMouthClosed||!isHandNear){this.cvState='cooldown';this._registerEat('cv',nowMs)}
+   if(nowMs-this.biteStartMs>this.biteWindowMs){
+    this.cvState='idle';this.sawMouthClosed=false;this.sawHandExit=false;
+   }else{
+    if(isMouthClosed)this.sawMouthClosed=true;
+    if(!isHandInMouth||!isPinching)this.sawHandExit=true;
+    if(this.sawMouthClosed&&this.sawHandExit){
+     this.cvState='cooldown';
+     this.sawMouthClosed=false;
+     this.sawHandExit=false;
+     this._registerEat('cv',nowMs);
+    }
+   }
   }
 
   this.onStatus({
@@ -988,7 +1052,10 @@ class GrapeEatingDetector{
    calibrated:this.calibrated,
    calibrationProgress:Math.min(1,this.baselineSamples.length/this.baselineSamplesTarget),
    baselineJawOpen:this.baselineJawOpen,
-   jawDelta,isMouthOpen,isMouthClosed,isSmilingWide,isPinching,isHandNear,minHandDist,faces,hands
+   jawDelta,isMouthOpen,isMouthClosed,isSmilingWide,isPinching,
+   isHandNear:isHandInMouth,isHandInMouth,isHandApproaching,
+   innerRad,outerRad,depthRatio,maxDepthRatio,isDepthValid,depthBlocked,holdProgress,
+   minHandDist,faces,hands
   });
  }
 }
@@ -1003,14 +1070,22 @@ function drawOverlay(s){
  if(s.faces&&s.faces.length){
   var f=s.faces[0],u=pt(f[UPPER_LIP]),lo=pt(f[LOWER_LIP]);
   var mx=(u[0]+lo[0])/2,my=(u[1]+lo[1])/2;
-  var rad=detector.baseHandDist*detector.sensitivity*Math.min(vw,vh)*sc;
+  var scale=Math.min(vw,vh)*sc;
+  var outR=(s.outerRad||0.11)*scale;
+  var inR=(s.innerRad||0.06)*scale;
   octx.save();
-  octx.beginPath();octx.arc(mx,my,rad,0,Math.PI*2);
-  octx.setLineDash(s.cvState==='bite'||s.cvState==='approaching'?[]:[5,5]);
-  octx.lineWidth=2;
-  octx.strokeStyle=s.cvState==='bite'?'#B3C94F':s.cvState==='approaching'?'#F2D8A0':s.cvState==='cooldown'?'#9b72d6':s.isSmilingWide?'rgba(255,255,255,.35)':'rgba(255,255,255,.7)';
+  // Outer approaching zone (dashed)
+  octx.beginPath();octx.arc(mx,my,outR,0,Math.PI*2);
+  octx.setLineDash([4,5]);
+  octx.lineWidth=1.5;
+  octx.strokeStyle=s.depthBlocked?'rgba(220,90,90,.65)':s.cvState==='approaching'?'rgba(242,216,160,.85)':'rgba(255,255,255,.4)';
   octx.stroke();
   octx.setLineDash([]);
+  // Inner lip bite zone (solid when active)
+  octx.beginPath();octx.arc(mx,my,inR,0,Math.PI*2);
+  octx.lineWidth=2.4;
+  octx.strokeStyle=s.depthBlocked?'rgba(220,90,90,.9)':s.cvState==='bite'||s.holdProgress>0?'#B3C94F':s.cvState==='cooldown'?'#9b72d6':s.isSmilingWide?'rgba(255,255,255,.3)':s.isHandInMouth?'#F2D8A0':'rgba(255,255,255,.78)';
+  octx.stroke();
   octx.fillStyle=s.isMouthOpen?'#B3C94F':'#fff';
   octx.beginPath();octx.arc(u[0],u[1],3.5,0,Math.PI*2);octx.arc(lo[0],lo[1],3.5,0,Math.PI*2);octx.fill();
   octx.restore();
@@ -1021,8 +1096,8 @@ function drawOverlay(s){
    var pinched=dist2D(hd[THUMB_TIP],hd[INDEX_TIP])<=detector.pinchThreshold;
    octx.save();
    octx.beginPath();octx.moveTo(th[0],th[1]);octx.lineTo(ix[0],ix[1]);
-   octx.lineWidth=2.2;octx.strokeStyle=pinched?'#B3C94F':'rgba(242,216,160,.85)';octx.stroke();
-   octx.fillStyle=pinched?'#B3C94F':'#F2D8A0';
+   octx.lineWidth=2.2;octx.strokeStyle=s.depthBlocked?'rgba(220,90,90,.9)':pinched?'#B3C94F':'rgba(242,216,160,.85)';octx.stroke();
+   octx.fillStyle=s.depthBlocked?'rgba(220,90,90,.9)':pinched?'#B3C94F':'#F2D8A0';
    octx.beginPath();octx.arc(th[0],th[1],4.5,0,Math.PI*2);octx.arc(ix[0],ix[1],4.5,0,Math.PI*2);octx.fill();
    octx.restore();
   }
@@ -1058,7 +1133,7 @@ var detector=new GrapeEatingDetector({
    var fill=s.calibrated?Math.min(1,s.jawDelta/(0.22/detector.sensitivity)):s.calibrationProgress;
    $('#mfill').style.width=(fill*100)+'%';
    $('#mfill').classList.toggle('hot',s.cvState==='approaching'||s.cvState==='bite');
-   var ms=!s.faces.length?'face not in view':!s.calibrated?'calibrating resting face… ('+Math.round(s.calibrationProgress*100)+'%)':s.isSmilingWide?'smiling (suppressed)':s.cvState==='approaching'?(s.isPinching?'pinch approaching mouth':'hand approaching mouth'):s.cvState==='bite'?'bite detected':s.cvState==='cooldown'?'counted':'ready — pinch & eat a grape';
+   var ms=!s.faces.length?'face not in view':!s.calibrated?'calibrating resting face… ('+Math.round(s.calibrationProgress*100)+'%)':s.depthBlocked?'hand too close to camera':s.isSmilingWide?'smiling (suppressed)':s.cvState==='bite'?'bite! close & pull back':s.holdProgress>0?'hold at lips…':s.cvState==='approaching'?(s.isPinching?'bring grape to inner ring':'pinch a grape'):s.cvState==='cooldown'?'counted':'ready — pinch & eat a grape';
    $('#mstate').textContent=ms;
   }
  }
