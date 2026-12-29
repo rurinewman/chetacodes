@@ -34,24 +34,24 @@ main{flex:1;display:flex;flex-direction:column}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* home */
-#home{align-items:center;justify-content:center;padding:10px clamp(20px,5vw,64px) 60px}
-.hero{display:grid;grid-template-columns:minmax(240px,380px) minmax(280px,600px);gap:clamp(32px,6vw,90px);align-items:center}
+#home{align-items:center;justify-content:center;padding:12px clamp(20px,5vw,64px) 48px}
+.hero{display:grid;grid-template-columns:minmax(220px,330px) minmax(280px,500px);gap:clamp(28px,4.2vw,56px);align-items:center;max-width:890px;margin:0 auto}
 .icon{position:relative;width:100%;aspect-ratio:554/760;cursor:pointer}
 .chibi{width:100%;height:100%;mix-blend-mode:multiply;transform-origin:50% 50%;will-change:transform}
 .chibi.flying{position:fixed;left:0;top:0;z-index:50;pointer-events:none;margin:0;transform-origin:0 0}
 .chibi canvas{width:100%;height:100%;display:block;image-rendering:auto}
 .chibi.pix canvas{image-rendering:pixelated}
-.copy{display:flex;flex-direction:column;gap:34px}
+.copy{display:flex;flex-direction:column;gap:28px}
 .small{border-left:1px solid var(--line);padding-left:14px;font-size:13px;line-height:1.55;max-width:330px}
-.big{font-family:'PixelScript',var(--serif);font-synthesis:none;font-size:clamp(30px,3.9vw,50px);line-height:1.15;letter-spacing:0;font-weight:400;-webkit-font-smoothing:none}
+.big{font-family:'PixelScript',var(--serif);font-synthesis:none;font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:0;font-weight:400;-webkit-font-smoothing:none}
 .big em{font-style:normal;color:var(--rose)}
 .go{font-size:14px;display:inline-flex;gap:8px;align-items:center;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;align-self:flex-start;transition:gap .2s}
 .go:hover{gap:14px}
 
 /* playground */
-#play{flex-direction:column;padding:10px clamp(20px,5vw,64px) 70px;max-width:1200px;width:100%;margin:0 auto}
+#play{flex-direction:column;padding:10px clamp(20px,5vw,64px) 70px;max-width:1080px;width:100%;margin:0 auto}
 .phead{display:grid;grid-template-columns:1fr minmax(0,330px);gap:30px;align-items:end;margin:20px 0 48px}
-.phead h1{font-family:'PixelScript',var(--serif);font-synthesis:none;font-weight:400;font-size:clamp(30px,3.9vw,50px);letter-spacing:0;line-height:1.15;-webkit-font-smoothing:none}
+.phead h1{font-family:'PixelScript',var(--serif);font-synthesis:none;font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:0;line-height:1.15;-webkit-font-smoothing:none}
 .phead p{border-left:1px solid var(--line);padding-left:14px;font-size:13px;line-height:1.55}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
 .card{position:relative;display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--soft);border-radius:4px;background:var(--pink);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .35s}
@@ -83,7 +83,7 @@ footer a:hover{color:var(--ink);border-color:var(--ink)}
  nav{gap:18px}
  nav a{font-size:13px}
  #home{padding:8px 20px 28px}
- .hero{grid-template-columns:minmax(130px,44%) 1fr;column-gap:16px;row-gap:22px;align-items:center;width:100%}
+ .hero{grid-template-columns:minmax(130px,44%) 1fr;column-gap:16px;row-gap:22px;align-items:center;width:100%;max-width:440px;margin:0 auto}
  .icon{max-width:190px;justify-self:center}
  .copy{display:contents}
  .small{grid-column:2;grid-row:1;font-size:12px;line-height:1.5;padding-left:12px;max-width:none}
