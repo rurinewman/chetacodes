@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Twelve: the midnight grape game</title>
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#F4F4F1">
@@ -27,7 +27,7 @@
 <style>
 @font-face{font-family:'KG Makes You Stronger';src:url('fonts/KGMakesYouStronger.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 :root{--bg:#F4F4F1;--ink:#17171a;--mute:#74746f;--line:rgba(20,20,24,.12);--card:#fff;--grape:#6A3FA6;--leaf:#6f8f2f;--ruby:#c4505a;--brass:#B08A3E;--display:'KG Makes You Stronger',cursive;--sans:'DM Sans',system-ui,sans-serif;color-scheme:light only}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-tap-highlight-color:transparent;touch-action:manipulation;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(20,20,24,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,24,.045) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 45%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 45%,#000 40%,transparent 100%);pointer-events:none}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <canvas id="sky" aria-hidden="true"></canvas>
 <style>
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-.app{position:relative;z-index:1;min-height:100svh}
+.app{position:relative;z-index:1;min-height:100svh;padding-top:env(safe-area-inset-top)}
 .nav{position:relative;z-index:20;height:72px;padding:0 clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;font:400 13px var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
 .brand-ic{width:44px;height:44px;object-fit:contain;display:block}

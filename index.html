@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>chetacodes</title>
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#F5F1E6">
@@ -34,7 +34,7 @@
 :root{color-scheme:light only;--ink:#5C4033;--mute:#8a6e61;--line:#5C4033;--rose:#C9707A;--bg:#F5F1E6;--pink:#F2E2E0;--soft:rgba(92,64,51,.22);
 --serif:'Newsreader','Iowan Old Style',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden}
 a{color:inherit}
 header{display:flex;justify-content:space-between;align-items:center;padding:28px clamp(20px,5vw,64px)}
@@ -96,7 +96,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--soft)}
 footer a:hover{color:var(--ink);border-color:var(--ink)}
 
 @media(max-width:760px){
- header{padding:18px 20px}
+ header{padding:calc(18px + env(safe-area-inset-top)) 20px 18px}
  .brand{font-size:20px}
  body.is-play .brand-slot{margin-right:8px}
  nav{gap:18px}
