@@ -1,5 +1,5 @@
 /* Twelve Grapes — styles */
-@font-face{font-family:'KG Makes You Stronger';src:url('fonts/KGMakesYouStronger.woff') format('woff'),url('fonts/KGMakesYouStronger.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'KG Makes You Stronger';src:url('../fonts/KGMakesYouStronger.woff') format('woff'),url('../fonts/KGMakesYouStronger.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 :root{--bg:#F4F4F1;--ink:#17171a;--mute:#74746f;--line:rgba(20,20,24,.12);--card:#fff;--grape:#6A3FA6;--leaf:#6f8f2f;--ruby:#c4505a;--brass:#B08A3E;--soft:#f7f5f0;--soft2:#f4f4f1;--grid:rgba(20,20,24,.045);--shadow:rgba(20,20,40,.12);--display:'KG Makes You Stronger',cursive;--sans:'DM Sans',system-ui,sans-serif;color-scheme:light only}
 html[data-theme=dark]{--bg:#121216;--ink:#f1f1ec;--mute:#9b9b94;--line:rgba(255,255,255,.12);--card:#1b1b22;--grape:#b18cff;--leaf:#9ec654;--ruby:#ef7b85;--brass:#d4ae5e;--soft:#25252e;--soft2:#23232c;--grid:rgba(255,255,255,.045);--shadow:rgba(0,0,0,.48);color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg)}
