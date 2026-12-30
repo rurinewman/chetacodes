@@ -52,12 +52,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav{position:relative;z-index:20;height:72px;padding:0 clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;font:400 13px var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
 .brand-ic{width:44px;height:44px;object-fit:contain;display:block}
-.nav nav{display:flex;align-items:flex-end;gap:clamp(18px,2.2vw,28px)}
+.nav nav{display:flex;align-items:flex-end;gap:clamp(16px,2vw,24px)}
 .nav button{background:none;border:0;padding:6px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink)}
 .nav button:hover{color:var(--grape)}
-#lbBtn,#setBtn,#howBtn,#snd{width:auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:4px 2px;line-height:1;transition:color .15s,transform .25s}
+#lbBtn,#setBtn,#howBtn,#snd{min-width:72px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:4px 2px;line-height:1;transition:color .15s,transform .25s}
 #lbBtn:hover .lb-ic{transform:translateY(-1px)}
-#lbBtn .lb-ic{width:28px;height:28px;object-fit:contain;display:block;transition:transform .15s,filter .2s}
+#lbBtn .lb-ic{width:33px;height:33px;margin-bottom:-2px;object-fit:contain;display:block;transition:transform .15s,filter .2s}
 html[data-theme=dark] #lbBtn .lb-ic{filter:invert(.94)}
 #setBtn:hover .set-ic{transform:rotate(45deg)}
 #setBtn[aria-pressed=true] .set-ic{transform:rotate(60deg)}
@@ -301,8 +301,9 @@ html[data-theme=dark] .pslot.filled:hover{border-color:rgba(255,255,255,.4)}
  .brand{gap:6px;min-width:0}
  .brand-ic{width:34px;height:34px;flex:0 0 auto}
  .nav nav{display:flex;align-items:center;gap:12px;flex-shrink:0}
- #lbBtn,#setBtn,#howBtn,#snd{width:auto;gap:5px;padding:4px 0}
- #lbBtn .lb-ic,#setBtn .set-ic,#howBtn .how-ic{width:22px;height:22px}
+ #lbBtn,#setBtn,#howBtn,#snd{min-width:0;width:auto;gap:5px;padding:4px 0}
+ #lbBtn .lb-ic{width:26px;height:26px;margin-bottom:-1px}
+ #setBtn .set-ic,#howBtn .how-ic{width:22px;height:22px}
  #snd .snd-ic{width:34px;height:22px}
  .nav-lab{font-size:8px;letter-spacing:.07em}
  [data-cam=on] .clock{left:calc(100% - 71px);top:71px;width:118px;height:118px}
