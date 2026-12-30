@@ -1,7 +1,7 @@
 /* Supabase RPC client & saved clock (name + 4-grape combo) */
 /* ---------- saved clock (name + 4-grape combo via Supabase) ---------- */
-var SB_URL='https://iimistmwvcwgfihjwfxb.supabase.co';
-var SB_KEY='sb_publishable_7wcrRxywSGqWjbWSeLbstg_aVeuD3Zw';
+var SB_URL='https://cdlullmtgcosmpvnwzdl.supabase.co';
+var SB_KEY='sb_publishable_brikglGKCW1eu3WWube7qQ_EngKm97H';
 var session=null,combo=[],syncTimer=0,armIsMidnight=false;
 var GRAPE_META={
  g:{src:IMG.green.src,filter:'',label:'green grape'},
